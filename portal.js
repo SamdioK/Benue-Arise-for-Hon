@@ -338,9 +338,9 @@ function renderPersonalSection(section, records) {
       '<h3>' + escHeading(record.title) + '</h3>' +
       (record.excerpt ? '<p class="personal-record-excerpt">' + esc(record.excerpt) + '</p>' : "") +
       body +
-      (record.location ? '<p class="personal-record-location">' + esc(record.location) + '</p>' : "") +
       '<div class="personal-record-sources">' +
-      (record.verification_status ? '<span class="verification-label">' + esc(record.verification_status) + '</span>' : "") +
+      (record.location ? '<span class="profile-location-badge"><span class="profile-location-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>' + esc(record.location) + '</span>' : "") +
+      (record.verification_status ? '<span class="profile-status-badge"><span class="profile-status-icon" aria-hidden="true">✓</span>' + esc(record.verification_status) + '</span>' : "") +
       (record.source_url ? '<a class="text-link" href="' + esc(record.source_url) + '" target="_blank" rel="noopener noreferrer">Primary source ↗</a>' : "") +
       (record.evidence_url ? '<a class="text-link" href="' + esc(record.evidence_url) + '" target="_blank" rel="noopener noreferrer">Supporting record ↗</a>' : "") +
       '</div></div></article>';
