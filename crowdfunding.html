@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=crowdfunding-foundation-20261129-1">
+<link rel="stylesheet" href="styles.css?v=crowdfunding-interface-20261129-2">
 <script src="config.js"></script>
 <script type="module" src="portal-media-v2.js?release=20261129-1"></script>
 <title>Crowdfunding | Benue Arise for Hon</title>
@@ -53,6 +53,42 @@
 <div><span class="ledger-icon">✓</span><h3>Public accountability</h3><p>Published totals will distinguish money received, committed and spent.</p></div>
 </div>
 </section>
+<section class="section crowdfunding-giving" id="contribute">
+<div class="crowdfunding-giving-heading"><p class="eyebrow">A SIMPLE WAY TO SUPPORT</p><h2>Choose how you would like to help.</h2><p>This is a preview of the contribution experience. Payments will be enabled only after the receiving account, payment provider and legal requirements are approved.</p></div>
+<div class="crowdfunding-giving-layout">
+<div class="crowdfunding-form-card">
+<div class="crowdfunding-step-heading"><span>1</span><div><strong>Choose your contribution</strong><small>Give any amount you freely choose.</small></div></div>
+<div class="crowdfunding-field">
+<label for="crowd-currency">Contribution currency</label>
+<select id="crowd-currency" disabled><option value="NGN">Nigerian naira (₦)</option><option value="USD">US dollars (subject to approval)</option><option value="GBP">British pounds (subject to approval)</option><option value="EUR">Euros (subject to approval)</option></select>
+<small>International currencies will appear when an eligible payment route is approved.</small>
+</div>
+<div class="crowdfunding-field">
+<label>Choose an amount</label>
+<div class="crowdfunding-amount-options">
+<button type="button" class="crowdfunding-amount" data-amount="5000" aria-pressed="false">₦5,000</button>
+<button type="button" class="crowdfunding-amount" data-amount="10000" aria-pressed="false">₦10,000</button>
+<button type="button" class="crowdfunding-amount" data-amount="25000" aria-pressed="false">₦25,000</button>
+<button type="button" class="crowdfunding-amount" data-amount="50000" aria-pressed="false">₦50,000</button>
+</div>
+<label for="crowd-custom-amount" class="crowdfunding-sub-label">Or enter your preferred amount</label>
+<div class="crowdfunding-money-input"><span id="crowd-currency-symbol">₦</span><input id="crowd-custom-amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Enter any amount" disabled></div>
+</div>
+<div class="crowdfunding-field">
+<label for="crowd-purpose">Where should your contribution go?</label>
+<select id="crowd-purpose" disabled><option value="">Choose a campaign purpose</option><option>Campaign communication and media</option><option>Community engagement and mobilisation</option><option>Campaign materials and publications</option><option>Transportation and logistics</option><option>Campaign events and town hall meetings</option><option>Digital infrastructure and technology</option><option>Research, policy and manifesto development</option><option>General campaign fund</option></select>
+<small>Published campaign items and their funding information will be shown before contributions open.</small>
+</div>
+<div class="crowdfunding-amount-summary"><span>Your selected contribution</span><strong id="crowd-amount-summary">Not selected</strong></div>
+</div>
+<aside class="crowdfunding-giving-aside">
+<div class="crowdfunding-step-heading"><span>2</span><div><strong>Donor details and privacy</strong><small>Protect your privacy while keeping records lawful.</small></div></div>
+<div class="crowdfunding-privacy-choice"><span class="privacy-eye" aria-hidden="true">◉</span><div><strong>Public display preference</strong><p>You may choose not to have your name displayed publicly. Your identity will still be required in confidential campaign records and statutory reports where applicable.</p><label class="crowdfunding-anonymous"><input type="checkbox" disabled> <span>Display my contribution as <b>Anonymous Supporter</b></span></label></div></div>
+<div class="crowdfunding-what-next"><strong>What happens next?</strong><ol><li>Enter your contribution and select its purpose.</li><li>Provide the donor information required by law.</li><li>Review the details and complete payment through an approved provider.</li><li>Receive a reference and follow the published fund reports.</li></ol></div>
+<div class="crowdfunding-locked-action"><button type="button" disabled>Continue to secure contribution <span>→</span></button><small><span aria-hidden="true">●</span> Contributions are not yet open. No payment can be made from this preview.</small></div>
+</aside>
+</div>
+</section>
 <section class="crowdfunding-status-band">
 <div><p class="eyebrow">CONTRIBUTION PORTAL</p><h2>Secure giving is being prepared.</h2><p>The contribution form and payment options will open after the campaign's receiving arrangements, provider approval, financial controls and legal review have been completed. No payment is being requested or collected on this page at this stage.</p></div>
 <span class="crowdfunding-status-chip"><i></i> NOT YET OPEN</span>
@@ -67,5 +103,21 @@
 </main>
 <footer class="footer"><div><strong>BENUE ARISE FOR HON</strong><p>RESCUE · REBUILD · RESTORE</p><small>Voluntary support. Financial reporting and payment access will be published only after the required approvals.</small></div><div class="footer-links"><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a><a href="admin.html">Administrator</a></div><small>© <span data-year></span> Benue Arise for Hon.</small></footer>
 
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll(".crowdfunding-amount")];
+ const amountInput=document.getElementById("crowd-custom-amount");
+ const summary=document.getElementById("crowd-amount-summary");
+ const currency=document.getElementById("crowd-currency");
+ const symbol=document.getElementById("crowd-currency-symbol");
+ let selected=null;
+ const format=(value,code)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:code,maximumFractionDigits:0}).format(value);
+ function update(value){selected=value;buttons.forEach(b=>{const active=Number(b.dataset.amount)===Number(value)&&value!==null;b.setAttribute("aria-pressed",String(active));});summary.textContent=value&&Number(value)>0?format(Number(value),currency.value):"Not selected";}
+ buttons.forEach(b=>b.addEventListener("click",()=>{amountInput.value="";update(Number(b.dataset.amount));}));
+ amountInput.addEventListener("input",()=>update(amountInput.value?Number(amountInput.value):null));
+ currency.addEventListener("change",()=>{const symbols={NGN:"₦",USD:"$",GBP:"£",EUR:"€"};symbol.textContent=symbols[currency.value]||"";buttons.forEach(b=>b.textContent=format(Number(b.dataset.amount),currency.value));update(selected);});
+ document.querySelectorAll("[data-year]").forEach(n=>n.textContent=new Date().getFullYear());
+})();
+</script>
 </body>
 </html>
