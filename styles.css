@@ -1474,3 +1474,52 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
  .crowdfunding-ledger-preview{grid-template-columns:1fr}
  .crowdfunding-status-band{align-items:flex-start;flex-direction:column;gap:18px}
 }
+
+
+/* Crowdfunding contribution interface: clear two-step card layout */
+.crowdfunding-giving{background:#f7f2fa}
+.crowdfunding-giving-heading{max-width:790px;margin:0 auto 30px;text-align:center}
+.crowdfunding-giving-heading h2{font-family:var(--serif);font-size:clamp(2.25rem,4.5vw,3.7rem);line-height:1.03;color:#351064;margin:0 0 12px}
+.crowdfunding-giving-heading>p:last-child{color:#6e6575;max-width:700px;margin:0 auto}
+.crowdfunding-giving-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:20px;max-width:1100px;margin:0 auto;align-items:start}
+.crowdfunding-form-card,.crowdfunding-giving-aside{background:#fff;border:1px solid #e5dbea;border-radius:15px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 35px rgba(53,16,100,.055)}
+.crowdfunding-step-heading{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.crowdfunding-step-heading>span{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#7136a5;color:#fff;font-weight:900}
+.crowdfunding-step-heading div{display:grid;gap:3px}
+.crowdfunding-step-heading strong{color:#351064;font-size:1rem}
+.crowdfunding-step-heading small{color:#82778a;font-size:.78rem}
+.crowdfunding-field{margin:0 0 22px}
+.crowdfunding-field>label:first-child{display:block;color:#34283b;font-size:.86rem;font-weight:850;margin-bottom:9px}
+.crowdfunding-field select,.crowdfunding-money-input input{width:100%;min-height:48px;border:1px solid #d9cfe1;border-radius:8px;background:#fff;color:#31253a;padding:11px 13px;font:inherit;outline:none;box-sizing:border-box}
+.crowdfunding-field select:focus,.crowdfunding-money-input input:focus{border-color:#7136a5;box-shadow:0 0 0 3px #7136a51c}
+.crowdfunding-field>small{display:block;color:#887e90;font-size:.72rem;line-height:1.5;margin-top:7px}
+.crowdfunding-amount-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.crowdfunding-amount{min-height:44px;padding:8px 5px;border:1px solid #d9c9e6;border-radius:8px;background:#fff;color:#54217f;font:800 .82rem Manrope,Arial,sans-serif;cursor:pointer}
+.crowdfunding-amount[aria-pressed="true"]{background:#7136a5;border-color:#7136a5;color:#fff;box-shadow:0 4px 12px #7136a52e}
+.crowdfunding-sub-label{display:block;color:#655b6a;font-size:.76rem;font-weight:750;margin:15px 0 7px}
+.crowdfunding-money-input{position:relative}
+.crowdfunding-money-input>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:850;color:#7136a5}
+.crowdfunding-money-input input{padding-left:34px}
+.crowdfunding-amount-summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0 0;border-top:1px solid #eee7f1;color:#6c6173;font-size:.84rem}
+.crowdfunding-amount-summary strong{font-size:1.08rem;color:#351064}
+.crowdfunding-giving-aside{background:linear-gradient(160deg,#fff,#fbf7ff)}
+.crowdfunding-privacy-choice{display:flex;gap:13px;padding:16px;border:1px solid #e7dcef;border-radius:10px;background:#fff}
+.privacy-eye{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0e5fb;color:#7136a5;font-size:1.2rem}
+.crowdfunding-privacy-choice strong{color:#351064;font-size:.88rem}
+.crowdfunding-privacy-choice p{color:#716778;font-size:.77rem;line-height:1.6;margin:6px 0 12px}
+.crowdfunding-anonymous{display:flex;align-items:flex-start;gap:8px;color:#4e4058;font-size:.76rem;line-height:1.5;cursor:pointer}
+.crowdfunding-anonymous input{accent-color:#7136a5;margin-top:3px;width:16px;height:16px}
+.crowdfunding-what-next{margin-top:23px}
+.crowdfunding-what-next>strong{color:#351064;font-size:.9rem}
+.crowdfunding-what-next ol{padding-left:20px;margin:12px 0;color:#716778;font-size:.78rem;line-height:1.8}
+.crowdfunding-locked-action{margin-top:22px}
+.crowdfunding-locked-action button{width:100%;min-height:49px;border:0;border-radius:8px;background:#b9a9c8;color:#fff;font:850 .84rem Manrope,Arial,sans-serif;cursor:not-allowed;opacity:1}
+.crowdfunding-locked-action button span{margin-left:8px}
+.crowdfunding-locked-action>small{display:block;color:#806f8d;font-size:.71rem;line-height:1.55;margin-top:10px}
+.crowdfunding-locked-action>small span{color:#d28a24;font-size:.65rem;margin-right:5px}
+@media(max-width:760px){
+ .crowdfunding-giving-layout{grid-template-columns:1fr}
+ .crowdfunding-giving-heading{text-align:left}
+ .crowdfunding-amount-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .crowdfunding-form-card,.crowdfunding-giving-aside{padding:20px}
+}
