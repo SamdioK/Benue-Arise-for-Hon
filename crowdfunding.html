@@ -47,10 +47,8 @@
 </section>
 <section class="section crowdfunding-allocation">
 <div class="crowdfunding-section-heading"><p class="eyebrow">FOLLOW THE ALLOCATION</p><h2>Know where support goes.</h2><p>Approved campaign items, their funding targets, verified receipts and expenditure updates will be published here. No figures will be displayed until they are connected to the verified contribution and expenditure records.</p></div>
-<div class="crowdfunding-ledger-preview">
-<div><span class="ledger-icon">◎</span><h3>Campaign item funds</h3><p>Each approved item will have its own contribution and spending record.</p></div>
-<div><span class="ledger-icon">▤</span><h3>General campaign fund</h3><p>Supporters may choose the general fund, which the campaign team will allocate and report transparently.</p></div>
-<div><span class="ledger-icon">✓</span><h3>Public accountability</h3><p>Published totals will distinguish money received, committed and spent.</p></div>
+<div id="crowdfunding-live-ledger" class="crowdfunding-ledger-preview" aria-live="polite">
+<div><span class="ledger-icon">◎</span><h3>Campaign funding summary</h3><p>Loading verified campaign funding records…</p></div>
 </div>
 </section>
 <section class="section crowdfunding-giving" id="contribute">
@@ -117,6 +115,55 @@
  amountInput.addEventListener("input",()=>update(amountInput.value?Number(amountInput.value):null));
  currency.addEventListener("change",()=>{const symbols={NGN:"₦",USD:"$",GBP:"£",EUR:"€"};symbol.textContent=symbols[currency.value]||"";buttons.forEach(b=>b.textContent=format(Number(b.dataset.amount),currency.value));update(selected);});
  document.querySelectorAll("[data-year]").forEach(n=>n.textContent=new Date().getFullYear());
+})();
+</script>
+<script>
+(function(){
+ const endpoint="https://atstsekevoozausbiqbi.supabase.co/functions/v1/crowdfunding-public-summary";
+ const root=document.getElementById("crowdfunding-live-ledger");
+ const statusChip=document.querySelector(".crowdfunding-status-chip");
+ const money=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);
+ function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+ function render(data){
+  root.replaceChildren();
+  const categories=data.categories||[];
+  if(!categories.length){root.append(element("p","","No campaign funding categories have been published yet."));return;}
+  categories.forEach(category=>{
+   const card=element("div");
+   card.append(element("span","ledger-icon",category.is_general_fund?"▤":"◎"));
+   card.append(element("h3","",category.title));
+   if(category.description)card.append(element("p","",category.description));
+   const totals=category.totals||[];
+   if(!totals.length){card.append(element("p","crowdfunding-ledger-empty","No verified contributions or expenditure have been recorded for this item yet."));}
+   totals.forEach(total=>{
+    const stats=element("div","crowdfunding-ledger-stats");
+    stats.append(element("span","", "Raised: "+money(total.raised_minor,total.currency)));
+    stats.append(element("span","", "Allocated: "+money(total.allocated_minor,total.currency)));
+    stats.append(element("span","", "Spent: "+money(total.spent_minor,total.currency)));
+    card.append(stats);
+   });
+   root.append(card);
+  });
+  if(statusChip){
+   statusChip.replaceChildren();
+   statusChip.append(element("i"));
+   statusChip.append(document.createTextNode(data.collections_open?"CONTRIBUTIONS OPEN":"NOT YET OPEN"));
+  }
+ }
+ async function load(){
+  try{
+   const key=window.ARISE_CONFIG?.SUPABASE_PUBLISHABLE_KEY;
+   const headers=key?{apikey:key}:{};
+   const res=await fetch(endpoint,{method:"GET",headers,credentials:"omit"});
+   if(!res.ok)throw new Error("Summary endpoint unavailable");
+   const data=await res.json();
+   render(data);
+  }catch(error){
+   root.replaceChildren(element("p","","The public funding summary is temporarily unavailable. Please check again later."));
+   console.warn("Crowdfunding public summary could not load.");
+  }
+ }
+ if(root)load();
 })();
 </script>
 </body>
