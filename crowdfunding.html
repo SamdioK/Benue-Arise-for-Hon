@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=crowdfunding-interface-20261129-4">
+<link rel="stylesheet" href="styles.css?v=crowdfunding-ledger-design-20261129-5">
 <script src="config.js"></script>
 <script type="module" src="portal-media-v2.js?release=20261129-1"></script>
 <title>Crowdfunding | Benue Arise for Hon</title>
@@ -122,7 +122,9 @@
  const endpoint="https://atstsekevoozausbiqbi.supabase.co/functions/v1/crowdfunding-public-summary";
  const root=document.getElementById("crowdfunding-live-ledger");
  const statusChip=document.querySelector(".crowdfunding-status-chip");
- const money=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);\n const pictorials=[["communication","📣"],["media","📣"],["community","🤝"],["mobilisation","🤝"],["materials","📚"],["publication","📚"],["transport","🚐"],["logistics","🚐"],["event","🎤"],["town-hall","🎤"],["digital","💻"],["technology","💻"],["research","📖"],["policy","📖"],["general","🌟"]];\n function categoryIcon(category){const key=((category.slug||"")+" "+(category.title||"")).toLowerCase();const found=pictorials.find(([word])=>key.includes(word));return found?found[1]:"✨";}
+ const money=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);
+ const pictorials=[["communication","📣"],["media","📣"],["community","🤝"],["mobilisation","🤝"],["materials","📚"],["publication","📚"],["transport","🚐"],["logistics","🚐"],["event","🎤"],["town-hall","🎤"],["digital","💻"],["technology","💻"],["research","📖"],["policy","📖"],["general","🌟"]];
+ function categoryIcon(category){const key=((category.slug||"")+" "+(category.title||"")).toLowerCase();const found=pictorials.find(([word])=>key.includes(word));return found?found[1]:"✨";}
  function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
  function render(data){
   root.replaceChildren();
