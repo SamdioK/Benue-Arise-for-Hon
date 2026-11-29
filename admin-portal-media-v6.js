@@ -1112,6 +1112,13 @@ function initCrowdfundingManager(){
   const {error}=await client.from("crowdfunding_expenses").insert({category_id:f.category_id.value,amount_minor:cfMinor(f.amount.value),currency:f.currency.value,description:f.description.value.trim(),payee_or_vendor:f.payee_or_vendor.value.trim()||null,expense_date:f.expense_date.value||null,receipt_storage_path:f.receipt_storage_path.value.trim()||null,entered_by:currentUser.id,status:"submitted"});
   if(error){cfStatus(error.message);return}event.currentTarget.reset();cfStatus("Expense submitted for approval. It will count as spent only when marked paid.");await loadCrowdfundingManager();
  });
+ $("#crowdfunding-provider-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();const f=event.currentTarget.elements;
+  const currencies=[...new Set(f.currencies.value.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean))];
+  if(!currencies.length||currencies.some(x=>!["NGN","USD","GBP","EUR"].includes(x))){cfStatus("Use only NGN, USD, GBP or EUR for provider currencies.");return}
+  const {error}=await client.from("crowdfunding_payment_providers").insert({provider_name:f.provider_name.value.trim(),coverage:f.coverage.value,currencies,approval_status:"pending",written_approval_reference:f.written_approval_reference.value.trim()||null,enabled:false});
+  if(error){cfStatus(error.message);return}event.currentTarget.reset();f.currencies.value="NGN";cfStatus("Provider registered as pending review. It is not enabled.");await loadCrowdfundingManager();
+ });
  $("#crowdfunding-settings-form")?.addEventListener("submit",async event=>{
   event.preventDefault();const f=event.currentTarget.elements;
   const payload={campaign_name:f.campaign_name.value.trim(),beneficiary_name:f.beneficiary_name.value.trim(),compliance_review_status:f.compliance_review_status.value,receiving_account_verified:f.receiving_account_verified.checked,collections_enabled:f.collections_enabled.checked,international_enabled:f.international_enabled.checked,public_anonymous_display_enabled:f.public_anonymous_display_enabled.checked,updated_by:currentUser.id};
