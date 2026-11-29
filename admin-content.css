@@ -214,3 +214,30 @@ body.admin-menu-open{overflow:hidden}
  .admin-site-header .text-link{font-size:11px;white-space:nowrap}
  .admin-menu-panel{width:min(360px,92vw);padding:18px 14px 28px}
 }
+
+/* Candidate crowdfunding administration */
+.crowdfunding-admin-panel{margin:28px 0;padding:clamp(16px,3vw,30px);border:1px solid #e5d9ee;border-radius:22px;background:#fff}
+.crowdfunding-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.crowdfunding-admin-head h2{margin:4px 0 8px;color:#183e2e}
+.crowdfunding-admin-head p{max-width:760px;color:#64746c}
+.crowdfunding-admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.crowdfunding-admin-stats article{padding:18px;border-radius:14px;background:#f5f0f8;border:1px solid #e8dff0}
+.crowdfunding-admin-stats small{display:block;color:#675574;font-weight:700}
+.crowdfunding-admin-stats strong{display:block;margin-top:8px;font-size:1.35rem;color:#40205f}
+.crowdfunding-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.crowdfunding-admin-card{min-width:0;padding:20px;border:1px solid #e7e9e5;border-radius:16px;background:#fff;margin:16px 0}
+.crowdfunding-admin-card h3{margin:0 0 7px;color:#183e2e}
+.crowdfunding-admin-card>p{color:#69766f;font-size:.9rem}
+.crowdfunding-admin-card form{display:grid;gap:12px;margin:16px 0}
+.crowdfunding-admin-card form label{display:grid;gap:6px;font-size:.86rem;font-weight:700;color:#37483e}
+.crowdfunding-admin-card input:not([type=checkbox]),.crowdfunding-admin-card textarea,.crowdfunding-admin-card select{width:100%;min-width:0;padding:11px 12px;border:1px solid #d9ded9;border-radius:9px;background:#fff;color:#24372d;font:inherit}
+.crowdfunding-admin-card .crowdfunding-check{display:flex;align-items:center;gap:9px}
+.crowdfunding-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crowdfunding-admin-card form button{justify-self:start}
+.crowdfunding-table-wrap{overflow-x:auto}
+.crowdfunding-admin-table{width:100%;border-collapse:collapse;min-width:850px;font-size:.84rem}
+.crowdfunding-admin-table th,.crowdfunding-admin-table td{padding:11px 10px;text-align:left;border-bottom:1px solid #edf0ed;vertical-align:top}
+.crowdfunding-admin-table th{background:#f5f7f5;color:#31533f;white-space:nowrap}
+.crowdfunding-admin-table td{color:#435249}
+.crowdfunding-admin-panel .admin-record{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px;border-bottom:1px solid #edf0ed}
+@media(max-width:760px){.crowdfunding-admin-grid{grid-template-columns:1fr}.crowdfunding-admin-stats{grid-template-columns:1fr}.crowdfunding-admin-head{display:block}.crowdfunding-admin-head button{margin-top:10px}.crowdfunding-form-row{grid-template-columns:1fr}}
