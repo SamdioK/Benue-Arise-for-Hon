@@ -1611,3 +1611,9 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
 .crowdfunding-status-chip{border-color:#e4bd64;color:#ffe3a1;background:#ffffff12}
 @media(max-width:760px){.crowdfunding-giving-layout{grid-template-columns:1fr}.crowdfunding-giving-aside{gap:18px}.crowdfunding-amount-options{grid-template-columns:repeat(2,minmax(0,1fr))}.crowdfunding-giving-heading{text-align:left}.crowdfunding-giving-heading>p:last-child{margin-left:0}.crowdfunding-form-card,.crowdfunding-giving-aside{border-radius:19px}}
 @media(prefers-reduced-motion:reduce){.crowdfunding-amount{transition:none}}
+
+/* Keep the currency mark inline with the amount, as one continuous value */
+.crowdfunding-money-input{display:flex;flex-flow:row nowrap;align-items:center;gap:0;min-width:0;overflow:hidden}
+.crowdfunding-money-input>span{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:flex-end;align-self:stretch;min-width:0;padding:0 0 0 15px;background:#fff;color:#176b3d;font-weight:800;font-size:1rem;line-height:1}
+.crowdfunding-money-input input{display:block;flex:1 1 auto;width:1%;min-width:0;min-height:52px;padding:12px 14px 12px 5px;border:0;border-radius:0;background:#fff;box-shadow:none!important}
+.crowdfunding-money-input:focus-within{border-color:#16813b;box-shadow:0 0 0 3px #16813b18}
