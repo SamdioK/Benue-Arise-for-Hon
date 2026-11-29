@@ -46,7 +46,7 @@
 </div>
 </section>
 <section class="section crowdfunding-allocation">
-<div class="crowdfunding-section-heading"><p class="eyebrow">FOLLOW THE ALLOCATION</p><h2>Know where support goes.</h2><p>Approved campaign items, their funding targets, verified receipts and expenditure updates will be published here. No figures will be displayed until they are connected to the verified contribution and expenditure records.</p></div>
+<div class="crowdfunding-section-heading"><p class="eyebrow">THE PUBLIC FUNDING LEDGER</p><h2>Know where your support goes</h2><p>Explore the approved campaign priorities below. Funding targets, verified contributions, allocations and expenditure updates will appear only when they are supported by the campaign’s verified financial records.</p></div>
 <div id="crowdfunding-live-ledger" class="crowdfunding-ledger-preview" aria-live="polite">
 <div><span class="ledger-icon">◎</span><h3>Campaign funding summary</h3><p>Loading verified campaign funding records…</p></div>
 </div>
@@ -122,7 +122,7 @@
  const endpoint="https://atstsekevoozausbiqbi.supabase.co/functions/v1/crowdfunding-public-summary";
  const root=document.getElementById("crowdfunding-live-ledger");
  const statusChip=document.querySelector(".crowdfunding-status-chip");
- const money=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);
+ const money=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);\n const pictorials=[["communication","📣"],["media","📣"],["community","🤝"],["mobilisation","🤝"],["materials","📚"],["publication","📚"],["transport","🚐"],["logistics","🚐"],["event","🎤"],["town-hall","🎤"],["digital","💻"],["technology","💻"],["research","📖"],["policy","📖"],["general","🌟"]];\n function categoryIcon(category){const key=((category.slug||"")+" "+(category.title||"")).toLowerCase();const found=pictorials.find(([word])=>key.includes(word));return found?found[1]:"✨";}
  function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
  function render(data){
   root.replaceChildren();
