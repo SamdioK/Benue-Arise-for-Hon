@@ -230,12 +230,14 @@ async function checkAuth() {
     $("#cms-panel .cms-top h2").textContent = "Manage portal content";
   }
   await loadList();
+  $("#crowdfunding-admin-panel").hidden = isManager;
   $("#quote-moderation-panel").hidden = isManager;
   if (!isManager) {
     await loadQuoteModerationQueue();
     await loadSiteAssets();
     await loadProfileManagers();
     await loadPlaylistComposer();
+    await loadCrowdfundingManager();
   }
 }
 
