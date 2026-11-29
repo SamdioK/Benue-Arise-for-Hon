@@ -723,7 +723,20 @@ async function loadCrowdfundingManager(){
    detail.append(cfSafe("strong",catMap.get(item.category_id)||"Funding item"),cfSafe("small",cfMoney(item.amount_minor,item.currency)+" · "+(item.status||"recorded")+" · "+new Date(item.created_at).toLocaleDateString("en-GB")));
    if(item.description)detail.append(cfSafe("small",item.description));
    if(item.allocation_note)detail.append(cfSafe("small",item.allocation_note));
-   row.append(detail);box.append(row);
+   row.append(detail);
+   if(kind==="expenditure"&&item.status!=="paid"&&item.status!=="rejected"){
+    const action=document.createElement("button");action.type="button";action.className="btn btn-light";
+    action.textContent=item.status==="submitted"?"Approve expense":"Mark as paid";
+    action.addEventListener("click",async()=>{
+     const next=item.status==="submitted"?"approved":"paid";
+     const patch={status:next,approved_by:currentUser.id};
+     if(next==="paid")patch.paid_at=new Date().toISOString();
+     const {error}=await client.from("crowdfunding_expenses").update(patch).eq("id",item.id);
+     cfStatus(error?error.message:(next==="paid"?"Expense marked as paid.":"Expense approved. It is not counted as spent until marked paid."));
+     if(!error)loadCrowdfundingManager();
+    });row.append(action);
+   }
+   box.append(row);
   });
  };
  renderRegister("#crowdfunding-allocation-list",alloc,"allocation");
