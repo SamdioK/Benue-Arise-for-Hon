@@ -372,6 +372,7 @@ async function checkAuth() {
   if (commercePanel) commercePanel.hidden = isManager;
   window.dispatchEvent(new Event("arise-admin-ready"));
     $("#crowdfunding-admin-panel").hidden = isManager;
+    document.querySelectorAll('a[href="#crowdfunding-admin-panel"]').forEach(link => { link.hidden = isManager; });
     $("#profile-manager-users").hidden = isManager;
     $("#site-assets-manager").hidden = isManager;
     $("#campaign-audio-manager").hidden = isManager;
@@ -1020,7 +1021,6 @@ async function loadCrowdfundingManager(){
  });
  const cf=$("#crowdfunding-category-form");
  const f=cf.elements;
- f.beneficiary_name;
  if($("#crowdfunding-settings-form")){
   const sf=$("#crowdfunding-settings-form").elements;
   sf.beneficiary_name.value=settings.beneficiary_name||"";
@@ -1096,9 +1096,9 @@ function initCrowdfundingManager(){
  $("#crowdfunding-category-form")?.addEventListener("submit",async event=>{
   event.preventDefault();const f=event.currentTarget.elements;
   const title=f.title.value.trim(),slug=title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  const payload={title,slug,description:f.description.value.trim()||null,currency:f.currency.value,target_amount_minor:f.target.value?cfMinor(f.target.value):null,display_order:Number(f.display_order.value||0),is_active:f.is_active.checked,created_by:currentUser.id};
+  const payload={title,slug,description:f.description.value.trim()||null,currency:f.currency.value,target_amount_minor:f.target.value?cfMinor(f.target.value):null,display_order:Number(f.display_order.value||0),is_active:f.is_active.checked};
   const id=f.id.value;
-  const result=id?await client.from("crowdfunding_categories").update(payload).eq("id",id):await client.from("crowdfunding_categories").insert(payload);
+  const result=id?await client.from("crowdfunding_categories").update(payload).eq("id",id):await client.from("crowdfunding_categories").insert({...payload,created_by:currentUser.id});
   if(result.error){cfStatus(result.error.message);return}
   event.currentTarget.reset();f.display_order.value=10;f.is_active.checked=true;cfStatus("Funding item saved.");await loadCrowdfundingManager();
  });
