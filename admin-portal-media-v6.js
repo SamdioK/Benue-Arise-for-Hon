@@ -371,6 +371,7 @@ async function checkAuth() {
   const commercePanel = $("#commerce-admin-panel");
   if (commercePanel) commercePanel.hidden = isManager;
   window.dispatchEvent(new Event("arise-admin-ready"));
+    $("#crowdfunding-admin-panel").hidden = isManager;
     $("#profile-manager-users").hidden = isManager;
     $("#site-assets-manager").hidden = isManager;
     $("#campaign-audio-manager").hidden = isManager;
@@ -396,6 +397,7 @@ async function checkAuth() {
       await loadSiteAssets();
       await loadProfileManagers();
       await loadPlaylistComposer();
+      await loadCrowdfundingManager();
     }
   })();
   try { return await authCheckInFlight; }
@@ -975,4 +977,148 @@ async function loadQuoteModerationQueue() {
 }
 $("#refresh-quote-moderation")?.addEventListener("click",loadQuoteModerationQueue);
 
+// Crowdfunding Manager: all operational records are read from and written to Supabase.
+const cfMoney=(minor,currency)=>new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:2}).format(Number(minor||0)/100);
+const cfMinor=value=>Math.round(Number(value||0)*100);
+const cfStatus=(message)=>{const node=$("#crowdfunding-admin-status");if(node)node.textContent=message};
+const cfSafe=(tag,text)=>{const node=document.createElement(tag);node.textContent=text??"";return node};
+async function loadCrowdfundingManager(){
+ const panel=$("#crowdfunding-admin-panel");
+ if(!panel||panel.hidden||!client||currentRole==="profile_manager")return;
+ cfStatus("Loading campaign finance records from Supabase…");
+ const [settingsQ,catsQ,contribQ,donorsQ,allocQ,expenseQ,providersQ]=await Promise.all([
+  client.from("crowdfunding_settings").select("*").eq("id",true).maybeSingle(),
+  client.from("crowdfunding_categories").select("*").order("display_order"),
+  client.from("crowdfunding_contributions").select("*").order("created_at",{ascending:false}).limit(500),
+  client.from("crowdfunding_donors").select("id,full_name,email,country_code,identity_review_status").limit(1000),
+  client.from("crowdfunding_allocations").select("*").order("created_at",{ascending:false}).limit(200),
+  client.from("crowdfunding_expenses").select("*").order("created_at",{ascending:false}).limit(200),
+  client.from("crowdfunding_payment_providers").select("*").order("provider_name")
+ ]);
+ const failed=[settingsQ,catsQ,contribQ,donorsQ,allocQ,expenseQ,providersQ].find(x=>x.error);
+ if(failed){cfStatus("Could not load the crowdfunding workspace: "+failed.error.message);return}
+ const settings=settingsQ.data||{},cats=catsQ.data||[],contrib=contribQ.data||[],donors=donorsQ.data||[],alloc=allocQ.data||[],expenses=expenseQ.data||[],providers=providersQ.data||[];
+ const catMap=new Map(cats.map(x=>[x.id,x.title])),donorMap=new Map(donors.map(x=>[x.id,x]));
+ const sum=(rows,filter)=>rows.filter(filter).reduce((n,x)=>n+Number(x.amount_minor||0),0);
+ const raised=contrib.filter(x=>x.status==="received"),allocated=alloc,paid=expenses.filter(x=>x.status==="paid");
+ const currencies=[...new Set([...raised,...allocated,...paid].map(x=>x.currency))];
+ const stats=$("#crowdfunding-admin-stats");stats.replaceChildren();
+ [["Verified contributions",raised],["Fund allocations",allocated],["Paid expenditure",paid]].forEach(([label,rows])=>{
+  const card=document.createElement("article");card.append(cfSafe("small",label));
+  const strong=cfSafe("strong",currencies.length?currencies.map(cur=>cfMoney(sum(rows,x=>x.currency===cur),cur)).join(" · "):"No verified records");
+  card.append(strong);stats.append(card);
+ });
+ const catSelects=[...document.querySelectorAll("#crowdfunding-allocation-form select[name=category_id],#crowdfunding-expense-form select[name=category_id]")];
+ catSelects.forEach(select=>{const old=select.value;select.replaceChildren(new Option("Select funding item",""));cats.filter(c=>c.is_active).forEach(c=>select.add(new Option(c.title,c.id)));if(cats.some(c=>c.id===old))select.value=old});
+ const catList=$("#crowdfunding-category-list");catList.replaceChildren();
+ cats.forEach(cat=>{
+  const row=document.createElement("div");row.className="admin-record";
+  const label=document.createElement("div");label.append(cfSafe("strong",cat.title),cfSafe("small",(cat.is_active?"Active":"Hidden")+(cat.is_general_fund?" · General fund":"")+" · "+cat.currency));
+  const edit=document.createElement("button");edit.type="button";edit.className="btn btn-light";edit.textContent="Edit";
+  edit.addEventListener("click",()=>{const f=$("#crowdfunding-category-form");f.elements.id.value=cat.id;f.elements.title.value=cat.title;f.elements.description.value=cat.description||"";f.elements.currency.value=cat.currency;f.elements.target.value=cat.target_amount_minor==null?"":Number(cat.target_amount_minor)/100;f.elements.display_order.value=cat.display_order;f.elements.is_active.checked=cat.is_active;f.scrollIntoView({behavior:"smooth",block:"center"})});
+  row.append(label,edit);catList.append(row);
+ });
+ const cf=$("#crowdfunding-category-form");
+ const f=cf.elements;
+ f.beneficiary_name;
+ if($("#crowdfunding-settings-form")){
+  const sf=$("#crowdfunding-settings-form").elements;
+  sf.beneficiary_name.value=settings.beneficiary_name||"";
+  sf.campaign_name.value=settings.campaign_name||"";
+  sf.compliance_review_status.value=settings.compliance_review_status||"pending";
+  sf.receiving_account_verified.checked=!!settings.receiving_account_verified;
+  sf.collections_enabled.checked=!!settings.collections_enabled;
+  sf.international_enabled.checked=!!settings.international_enabled;
+  sf.public_anonymous_display_enabled.checked=settings.public_anonymous_display_enabled!==false;
+ }
+ const tbody=$("#crowdfunding-contribution-rows");tbody.replaceChildren();
+ if(!contrib.length)tbody.append(Object.assign(document.createElement("tr"),{innerHTML:"<td colspan='8'>No contribution records have been received.</td>"}));
+ contrib.forEach(item=>{
+  const donor=donorMap.get(item.donor_id)||{};
+  const row=document.createElement("tr");
+  [new Date(item.created_at).toLocaleString("en-GB"),donor.full_name||"Identity unavailable",donor.email||"—",donor.country_code||"—",catMap.get(item.category_id)||"General / unassigned",cfMoney(item.amount_minor,item.currency),item.status,item.public_anonymous?"Anonymous":(item.public_display_name||"Named")].forEach(value=>row.append(cfSafe("td",value)));
+  tbody.append(row);
+ });
+ const renderRegister=(selector,rows,kind)=>{
+  const box=$(selector);box.replaceChildren();
+  if(!rows.length){box.append(cfSafe("p","No "+kind+" records yet."));return}
+  rows.forEach(item=>{
+   const row=document.createElement("div");row.className="admin-record";
+   const detail=document.createElement("div");
+   detail.append(cfSafe("strong",catMap.get(item.category_id)||"Funding item"),cfSafe("small",cfMoney(item.amount_minor,item.currency)+" · "+(item.status||"recorded")+" · "+new Date(item.created_at).toLocaleDateString("en-GB")));
+   if(item.description)detail.append(cfSafe("small",item.description));
+   if(item.allocation_note)detail.append(cfSafe("small",item.allocation_note));
+   row.append(detail);
+   if(kind==="expenditure"&&item.status!=="paid"&&item.status!=="rejected"){
+    const action=document.createElement("button");action.type="button";action.className="btn btn-light";
+    action.textContent=item.status==="submitted"?"Approve expense":"Mark as paid";
+    action.addEventListener("click",async()=>{
+     const next=item.status==="submitted"?"approved":"paid";
+     const patch={status:next,approved_by:currentUser.id};
+     if(next==="paid")patch.paid_at=new Date().toISOString();
+     const {error}=await client.from("crowdfunding_expenses").update(patch).eq("id",item.id);
+     cfStatus(error?error.message:(next==="paid"?"Expense marked as paid.":"Expense approved. It is not counted as spent until marked paid."));
+     if(!error)loadCrowdfundingManager();
+    });row.append(action);
+   }
+   box.append(row);
+  });
+ };
+ renderRegister("#crowdfunding-allocation-list",alloc,"allocation");
+ renderRegister("#crowdfunding-expense-list",expenses,"expenditure");
+ const providerBox=$("#crowdfunding-provider-list");providerBox.replaceChildren();
+ if(!providers.length)providerBox.append(cfSafe("p","No payment providers have been registered or approved."));
+ providers.forEach(provider=>{
+  const row=document.createElement("div");row.className="admin-record";
+  const info=document.createElement("div");info.append(cfSafe("strong",provider.provider_name),cfSafe("small",provider.coverage+" · "+provider.currencies.join(", ")+" · "+provider.approval_status+" · "+(provider.enabled?"Enabled":"Disabled")));
+  row.append(info);
+  ["approved","rejected"].forEach(status=>{
+   const btn=document.createElement("button");btn.type="button";btn.className="btn btn-light";btn.textContent=status==="approved"?"Approve":"Reject";
+   btn.addEventListener("click",async()=>{
+    const {error}=await client.from("crowdfunding_payment_providers").update({approval_status:status,enabled:false,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",provider.id);
+    cfStatus(error?error.message:"Provider review updated. Provider remains disabled until explicitly enabled.");if(!error)loadCrowdfundingManager();
+   });row.append(btn);
+  });
+  if(provider.approval_status==="approved"){
+   const toggle=document.createElement("button");toggle.type="button";toggle.className="btn btn-light";toggle.textContent=provider.enabled?"Disable":"Enable";
+   toggle.addEventListener("click",async()=>{
+    const {error}=await client.from("crowdfunding_payment_providers").update({enabled:!provider.enabled,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",provider.id);
+    cfStatus(error?error.message:"Provider availability updated.");if(!error)loadCrowdfundingManager();
+   });row.append(toggle);
+  }
+  providerBox.append(row);
+ });
+ cfStatus("Campaign finance records loaded. Verified payments are distinguished from pending contributions.");
+}
+function initCrowdfundingManager(){
+ $("#crowdfunding-refresh")?.addEventListener("click",loadCrowdfundingManager);
+ $("#crowdfunding-category-clear")?.addEventListener("click",()=>$("#crowdfunding-category-form").reset());
+ $("#crowdfunding-category-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();const f=event.currentTarget.elements;
+  const title=f.title.value.trim(),slug=title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const payload={title,slug,description:f.description.value.trim()||null,currency:f.currency.value,target_amount_minor:f.target.value?cfMinor(f.target.value):null,display_order:Number(f.display_order.value||0),is_active:f.is_active.checked,created_by:currentUser.id};
+  const id=f.id.value;
+  const result=id?await client.from("crowdfunding_categories").update(payload).eq("id",id):await client.from("crowdfunding_categories").insert(payload);
+  if(result.error){cfStatus(result.error.message);return}
+  event.currentTarget.reset();f.display_order.value=10;f.is_active.checked=true;cfStatus("Funding item saved.");await loadCrowdfundingManager();
+ });
+ $("#crowdfunding-allocation-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();const f=event.currentTarget.elements;
+  const {error}=await client.from("crowdfunding_allocations").insert({category_id:f.category_id.value,amount_minor:cfMinor(f.amount.value),currency:f.currency.value,allocation_date:f.allocation_date.value||new Date().toISOString().slice(0,10),allocation_note:f.allocation_note.value.trim(),approved_by:currentUser.id});
+  if(error){cfStatus(error.message);return}event.currentTarget.reset();cfStatus("Allocation recorded in the audit trail.");await loadCrowdfundingManager();
+ });
+ $("#crowdfunding-expense-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();const f=event.currentTarget.elements;
+  const {error}=await client.from("crowdfunding_expenses").insert({category_id:f.category_id.value,amount_minor:cfMinor(f.amount.value),currency:f.currency.value,description:f.description.value.trim(),payee_or_vendor:f.payee_or_vendor.value.trim()||null,expense_date:f.expense_date.value||null,receipt_storage_path:f.receipt_storage_path.value.trim()||null,entered_by:currentUser.id,status:"submitted"});
+  if(error){cfStatus(error.message);return}event.currentTarget.reset();cfStatus("Expense submitted for approval. It will count as spent only when marked paid.");await loadCrowdfundingManager();
+ });
+ $("#crowdfunding-settings-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();const f=event.currentTarget.elements;
+  const payload={campaign_name:f.campaign_name.value.trim(),beneficiary_name:f.beneficiary_name.value.trim(),compliance_review_status:f.compliance_review_status.value,receiving_account_verified:f.receiving_account_verified.checked,collections_enabled:f.collections_enabled.checked,international_enabled:f.international_enabled.checked,public_anonymous_display_enabled:f.public_anonymous_display_enabled.checked,updated_by:currentUser.id};
+  if(payload.collections_enabled&&(!payload.receiving_account_verified||payload.compliance_review_status!=="approved")){cfStatus("Collections cannot be enabled until the receiving account is verified and compliance review is approved.");return}
+  const {error}=await client.from("crowdfunding_settings").update(payload).eq("id",true);
+  cfStatus(error?error.message:"Campaign settings saved. Public collections still depend on an approved payment provider.");if(!error)await loadCrowdfundingManager();
+ });
+}
+initCrowdfundingManager();
 initialise();
