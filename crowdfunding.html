@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=crowdfunding-ledger-design-20261129-6">
+<link rel="stylesheet" href="styles.css?v=crowdfunding-ledger-design-20261129-7">
 <script src="config.js"></script>
 <script type="module" src="portal-media-v2.js?release=20261129-1"></script>
 <title>Crowdfunding | Benue Arise for Hon</title>
@@ -70,6 +70,8 @@
 <button type="button" class="crowdfunding-amount" data-amount="50000" aria-pressed="false">₦50,000</button>
 <button type="button" class="crowdfunding-amount" data-amount="100000" aria-pressed="false">₦100,000</button>
 <button type="button" class="crowdfunding-amount" data-amount="500000" aria-pressed="false">₦500,000</button>
+<button type="button" class="crowdfunding-amount" data-amount="1000000" aria-pressed="false">₦1,000,000</button>
+<button type="button" class="crowdfunding-amount" data-amount="5000000" aria-pressed="false">₦5,000,000</button>
 </div>
 <label for="crowd-custom-amount" class="crowdfunding-sub-label">Or enter your preferred amount</label>
 <div class="crowdfunding-money-input"><span id="crowd-currency-symbol">₦</span><input id="crowd-custom-amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Enter any amount"></div>
@@ -111,10 +113,10 @@
  const currency=document.getElementById("crowd-currency");
  const symbol=document.getElementById("crowd-currency-symbol");
  let selected=null;
- const presets={NGN:[5000,10000,25000,50000,100000,500000],USD:[50,100,150,200,1000,5000],GBP:[50,100,150,200,1000,5000],EUR:[50,100,150,200,1000,5000]};
+ const presets={NGN:[5000,10000,25000,50000,100000,500000,1000000,5000000],USD:[50,100,150,200,1000,5000],GBP:[50,100,150,200,1000,5000],EUR:[50,100,150,200,1000,5000]};
  const format=(value,code)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:code,maximumFractionDigits:0}).format(value);
  function update(value){selected=value;buttons.forEach(b=>{const active=Number(b.dataset.amount)===Number(value)&&value!==null;b.setAttribute("aria-pressed",String(active));});summary.textContent=value&&Number(value)>0?format(Number(value),currency.value):"Not selected";}
- function setCurrencyPresets(){const values=presets[currency.value]||presets.NGN;buttons.forEach((button,index)=>{button.dataset.amount=String(values[index]);button.textContent=format(values[index],currency.value);button.setAttribute("aria-pressed","false");});selected=null;amountInput.value="";update(null);}
+ function setCurrencyPresets(){const values=presets[currency.value]||presets.NGN;buttons.forEach((button,index)=>{const visible=index<values.length;button.hidden=!visible;if(visible){button.dataset.amount=String(values[index]);button.textContent=format(values[index],currency.value);button.setAttribute("aria-pressed","false");}});selected=null;amountInput.value="";update(null);}
  buttons.forEach(b=>b.addEventListener("click",()=>{amountInput.value="";update(Number(b.dataset.amount));}));
  amountInput.addEventListener("input",()=>update(amountInput.value?Number(amountInput.value):null));
  currency.addEventListener("change",()=>{const symbols={NGN:"₦",USD:"$",GBP:"£",EUR:"€"};symbol.textContent=symbols[currency.value]||"";setCurrencyPresets();});
