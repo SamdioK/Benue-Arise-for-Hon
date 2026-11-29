@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=crowdfunding-ledger-design-20261129-8">
+<link rel="stylesheet" href="styles.css?v=crowdfunding-ledger-design-20261129-9">
 <script src="config.js"></script>
 <script type="module" src="portal-media-v2.js?release=20261129-1"></script>
 <title>Crowdfunding | Benue Arise for Hon</title>
@@ -114,7 +114,7 @@
  const symbol=document.getElementById("crowd-currency-symbol");
  let selected=null;
  const presets={NGN:[5000,10000,25000,50000,100000,500000,1000000,5000000],USD:[50,100,150,200,1000,5000],GBP:[50,100,150,200,1000,5000],EUR:[50,100,150,200,1000,5000]};
- const format=(value,code)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:code,maximumFractionDigits:0}).format(value);
+ const format=(value,code)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:code,minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
  function update(value){selected=value;buttons.forEach(b=>{const active=Number(b.dataset.amount)===Number(value)&&value!==null;b.setAttribute("aria-pressed",String(active));});summary.textContent=value&&Number(value)>0?format(Number(value),currency.value):"Not selected";}
  function setCurrencyPresets(){const values=presets[currency.value]||presets.NGN;buttons.forEach((button,index)=>{const visible=index<values.length;button.hidden=!visible;if(visible){button.dataset.amount=String(values[index]);button.textContent=format(values[index],currency.value);button.setAttribute("aria-pressed","false");}});selected=null;amountInput.value="";update(null);}
  buttons.forEach(b=>b.addEventListener("click",()=>{amountInput.value="";update(Number(b.dataset.amount));}));
