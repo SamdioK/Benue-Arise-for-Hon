@@ -131,9 +131,12 @@
   const categories=data.categories||[];
   if(!categories.length){root.append(element("p","","No campaign funding categories have been published yet."));return;}
   categories.forEach(category=>{
-   const card=element("div");
-   card.append(element("span","ledger-icon",category.is_general_fund?"▤":"◎"));
-   card.append(element("h3","",category.title));
+   const card=element("article","crowdfunding-ledger-card"+(category.is_general_fund?" crowdfunding-ledger-general":""));
+   const top=element("div","crowdfunding-ledger-card-top");
+   top.append(element("span","ledger-icon",categoryIcon(category)));
+   top.append(element("span","crowdfunding-ledger-label",category.is_general_fund?"FLEXIBLE SUPPORT":"CAMPAIGN PRIORITY"));
+   card.append(top);
+   card.append(element("h3","crowdfunding-ledger-title",category.title));
    if(category.description)card.append(element("p","",category.description));
    const totals=category.totals||[];
    if(!totals.length){card.append(element("p","crowdfunding-ledger-empty","No verified contributions or expenditure have been recorded for this item yet."));}
