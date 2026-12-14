@@ -414,3 +414,60 @@
   object-position:center !important;
  }
 }
+
+/* Desktop composition refinement: narrower copy column, wider joint-candidate gallery */
+@media(min-width:1100px){
+ .council-page .council-hero{
+  width:100%;
+  grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr);
+  gap:clamp(24px,3vw,48px);
+  padding-left:clamp(30px,4.5vw,76px);
+  padding-right:clamp(30px,4.5vw,76px);
+  min-height:760px;
+  align-items:center;
+ }
+ .council-page .council-hero-copy{
+  width:100%;
+  max-width:490px;
+  min-width:0;
+ }
+ .council-page .council-hero h1{
+  max-width:470px;
+  font-size:clamp(3.4rem,5.2vw,5.6rem);
+  line-height:1.02;
+ }
+ .council-page .council-intro{
+  max-width:440px;
+  font-size:.98rem;
+  line-height:1.7;
+ }
+ .council-page .council-hero-rule{
+  max-width:430px;
+  flex-wrap:wrap;
+ }
+ .council-page .council-hero-portrait:has(.council-couple-frame){
+  width:100% !important;
+  max-width:none !important;
+  min-width:0;
+  justify-self:stretch;
+  padding:12px;
+ }
+ .council-page .council-couple-frame{
+  width:100% !important;
+  max-width:none !important;
+ }
+ .council-page .council-couple-frame img{
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+ }
+}
+@media(min-width:1400px){
+ .council-page .council-hero{
+  grid-template-columns:minmax(300px,.58fr) minmax(0,1.42fr);
+  gap:clamp(38px,3.5vw,64px);
+  padding-left:clamp(54px,5vw,96px);
+  padding-right:clamp(54px,5vw,96px);
+ }
+ .council-page .council-hero-copy{max-width:520px}
+}
