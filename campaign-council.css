@@ -471,3 +471,12 @@
  }
  .council-page .council-hero-copy{max-width:520px}
 }
+
+/* Desktop artwork fills the green hero height without distortion */
+@media(min-width:1100px){
+ .council-page .council-hero{align-items:stretch !important;min-height:0 !important;height:auto !important;padding-top:clamp(30px,3.2vw,54px) !important;padding-bottom:clamp(30px,3.2vw,54px) !important}
+ .council-page .council-hero-copy{align-self:center !important}
+ .council-page .council-hero .council-hero-portrait:has(.council-couple-frame){display:flex !important;flex-direction:column;align-self:stretch !important;justify-self:stretch !important;width:100% !important;max-width:none !important;min-width:0 !important;height:auto !important;padding:10px !important}
+ .council-page .council-hero .council-couple-frame{flex:1 1 auto;display:flex !important;align-items:center;justify-content:center;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;aspect-ratio:1536 / 1207 !important;overflow:visible !important}
+ .council-page .council-hero .council-couple-frame img{display:block;width:100% !important;height:auto !important;max-width:100% !important;max-height:none !important;object-fit:contain !important;object-position:center center !important}
+}
