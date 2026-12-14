@@ -175,3 +175,103 @@
  .council-page .council-directorate-grid{gap:13px}
 }
 @media(prefers-reduced-motion:reduce){.council-page .council-placeholder-card,.council-page .council-directorate-card,.council-page .council-hero-link{transition:none}}
+
+/* Official SDP Campaign Council palette — artwork-matched final layer */
+.council-page{
+ --sdp-green:#074b0a;
+ --sdp-green-bright:#16802a;
+ --sdp-orange:#f97705;
+ --sdp-orange-light:#ffa52e;
+ --sdp-cream:#fcf8f0;
+ --sdp-purple:#63358a;
+ background:var(--sdp-cream);
+ color:var(--sdp-green);
+}
+.council-page .council-hero{
+ background:
+ radial-gradient(ellipse at 91% 12%,#f9770540 0,transparent 30%),
+ radial-gradient(ellipse at 3% 100%,#63358a35 0,transparent 30%),
+ linear-gradient(120deg,#063b08 0%,#08700f 58%,#074b0a 100%);
+}
+.council-page .council-hero:before{
+ border-color:#ffa52e66;
+ box-shadow:0 0 0 38px #f977051c,0 0 0 88px #fcf8f012,0 0 0 145px #63358a12;
+}
+.council-page .council-hero:after{
+ background:radial-gradient(circle,#f9770540 0,transparent 70%);
+}
+.council-page .council-eyebrow{color:#ffc36c}
+.council-page .council-eyebrow span{background:var(--sdp-orange);box-shadow:0 0 0 5px #f9770533}
+.council-page .council-overline{color:#f5ead7}
+.council-page .council-hero h1 em{
+ background:linear-gradient(90deg,#ffb12e,#f97705);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.council-page .council-hero-rule{color:#ffcf8a}
+.council-page .council-hero-rule i{background:var(--sdp-orange)}
+.council-page .council-hero-link{
+ background:linear-gradient(100deg,#f97705,#ffad2f);
+ color:#fff;border:1px solid #ffbd5a;
+ box-shadow:0 10px 25px #f9770540;
+}
+.council-page .council-hero-link b{color:#fff}
+.council-page .council-hero-portrait{
+ border:2px solid #f97705;
+ background:linear-gradient(145deg,#fcf8f033,#fcf8f00b);
+ box-shadow:18px 18px 0 #f9770560,0 24px 60px #032a0b55;
+}
+.council-page .council-portrait-caption{background:linear-gradient(110deg,#074b0a,#087a19)}
+.council-page .council-portrait-caption span{color:#ffb64b}
+.council-page .council-opening{background:linear-gradient(110deg,#fcf8f0,#fff 60%,#f4eee0)}
+.council-page .council-opening h2,.council-page .council-section-heading h2{color:#074b0a}
+.council-page .council-opening h2 em{background:linear-gradient(90deg,#f97705,#d86a08);-webkit-background-clip:text;background-clip:text;color:transparent}
+.council-page .council-leadership{background:linear-gradient(135deg,#fcf8f0,#f1f6e9 60%,#fff0df)}
+.council-page .council-section-mark{color:#f2d8b8}
+.council-page .council-leadership-feature{
+ border:1px solid #f1d4b0;
+ background:linear-gradient(115deg,#fff 0%,#fff 62%,#fff2df 100%);
+ box-shadow:0 18px 42px #074b0a14;
+}
+.council-page .council-leader-photo{border-color:#fff;outline:2px solid #f97705}
+.council-page .council-role-tag{color:#c45d05}
+.council-page .council-leader-details h3{color:#074b0a}
+.council-page .council-profile-status{background:#e8f3e5;color:#074b0a;border-left:3px solid #f97705}
+.council-page .council-placeholder-card{
+ border-color:#e9dfce;
+ background:linear-gradient(145deg,#fff,#fcf8f0);
+}
+.council-page .council-placeholder-card:nth-child(2){background:linear-gradient(145deg,#fff,#fff0df);border-color:#f2d6b6}
+.council-page .council-placeholder-card:nth-child(3){background:linear-gradient(145deg,#fff,#f2ebf8);border-color:#e1d3eb}
+.council-page .council-placeholder-card:before{background:linear-gradient(#f97705,#074b0a,#63358a)}
+.council-page .council-placeholder-icon{background:linear-gradient(135deg,#074b0a,#16802a);color:#fff}
+.council-page .council-placeholder-card:nth-child(2) .council-placeholder-icon{background:linear-gradient(135deg,#e66c00,#ffa52e)}
+.council-page .council-placeholder-card:nth-child(3) .council-placeholder-icon{background:linear-gradient(135deg,#63358a,#9164b4)}
+.council-page .council-party{background:linear-gradient(135deg,#fff,#edf5e9)}
+.council-page .council-directory-panel{border-color:#d9e6d2}
+.council-page .council-directory-banner{background:linear-gradient(100deg,#074b0a,#16802a 72%,#63358a)}
+.council-page .council-directory-banner span{color:#ffbd64}
+.council-page .council-directory-empty{background:radial-gradient(circle at 50% 0,#eaf4e5 0,transparent 65%),#fcf8f0}
+.council-page .council-advisers{background:linear-gradient(135deg,#fff2df,#fcf8f0 52%,#f2eaf8)}
+.council-page .council-adviser-stage{background:linear-gradient(105deg,#074b0a 0%,#16802a 65%,#63358a 100%)}
+.council-page .council-adviser-emblem{border-color:#ffb64b;color:#ffbd64}
+.council-page .council-profile-grid{border-color:#d8c5e7;background:#ffffffc9}
+.council-page .council-directorates{background:linear-gradient(135deg,#fcf8f0,#fff 55%,#f5f0e7)}
+.council-page .council-directorate-card{background:#fff;border-color:#e9dfce}
+.council-page .council-directorate-card:nth-child(3n+1){border-top-color:#074b0a}
+.council-page .council-directorate-card:nth-child(3n+2){border-top-color:#f97705}
+.council-page .council-directorate-card:nth-child(3n){border-top-color:#63358a}
+.council-page .council-directorate-card>span{background:#eaf3e6;color:#074b0a}
+.council-page .council-directorate-card:nth-child(3n+2)>span{background:#fff0df;color:#c45d05}
+.council-page .council-directorate-card:nth-child(3n)>span{background:#f2eaf8;color:#63358a}
+.council-page .council-directorate-card h3{color:#074b0a}
+.council-page .council-directorate-card small{color:#c45d05}
+.council-page .council-grassroots{background:linear-gradient(130deg,#edf5e9,#fcf8f0 55%,#fff0df)}
+.council-page .council-grassroots-band>div:first-child{background:linear-gradient(135deg,#074b0a,#16802a)}
+.council-page .council-grassroots-band>div:nth-child(2){background:linear-gradient(135deg,#63358a,#8b59ad)}
+.council-page .council-grassroots-band>div:nth-child(3){background:linear-gradient(135deg,#e66c00,#f99b27)}
+.council-page .council-closing{background:radial-gradient(ellipse at 10% 10%,#f9770540,transparent 32%),linear-gradient(115deg,#063b08,#08700f 62%,#63358a)}
+.council-page .council-closing a{background:linear-gradient(100deg,#f97705,#ffad2f);color:#fff}
+@media(max-width:760px){
+ .council-page .council-hero{background:radial-gradient(ellipse at 90% 10%,#f9770540,transparent 32%),radial-gradient(ellipse at 5% 85%,#63358a35,transparent 36%),linear-gradient(145deg,#063b08,#08700f 62%,#074b0a)}
+ .council-page .council-opening{background:linear-gradient(145deg,#fcf8f0,#fff0df)}
+}
