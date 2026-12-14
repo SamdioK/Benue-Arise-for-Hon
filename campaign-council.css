@@ -380,3 +380,37 @@
   display:block;width:100%;height:auto;object-fit:contain;
  }
 }
+
+/* Final desktop image-fit override: cancel legacy fixed portrait height and cover crop */
+@media(min-width:761px){
+ .council-page .council-hero .council-hero-portrait:has(.council-couple-frame){
+  width:100% !important;
+  max-width:660px !important;
+  min-width:0 !important;
+  height:auto !important;
+  justify-self:center;
+  align-self:center;
+  padding:12px;
+ }
+ .council-page .council-hero .council-couple-frame{
+  display:block;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:1536 / 1207 !important;
+  overflow:visible !important;
+ }
+ .council-page .council-hero .council-couple-frame img{
+  display:block;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:1536 / 1207 !important;
+  object-fit:contain !important;
+  object-position:center !important;
+ }
+}
