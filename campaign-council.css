@@ -324,3 +324,23 @@
  .council-page .council-intro{font-size:.94rem}
  .council-page .council-portrait-caption strong{font-size:.7rem}
 }
+
+/* Joint campaign artwork is self-contained: use the full artwork, no duplicate caption */
+.council-page .council-hero-portrait:has(.council-couple-frame){
+ width:100%;max-width:500px;padding:9px;
+}
+.council-page .council-couple-frame{
+ display:block;width:100%;height:auto;aspect-ratio:1536/1207;
+ max-height:none;overflow:hidden;background:transparent;
+}
+.council-page .council-couple-frame img{
+ display:block;width:100%;height:100%;max-width:100%;
+ object-fit:contain;object-position:center;
+}
+@media(max-width:760px){
+ .council-page .council-hero-portrait:has(.council-couple-frame){
+  width:100%;max-width:620px;padding:7px;margin:0 auto;
+ }
+ .council-page .council-couple-frame{width:100%;height:auto;aspect-ratio:1536/1207}
+ .council-page .council-couple-frame img{width:100%;height:100%;object-fit:contain}
+}
