@@ -480,3 +480,64 @@
  .council-page .council-hero .council-couple-frame{flex:1 1 auto;display:flex !important;align-items:center;justify-content:center;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;aspect-ratio:1536 / 1207 !important;overflow:visible !important}
  .council-page .council-hero .council-couple-frame img{display:block;width:100% !important;height:auto !important;max-width:100% !important;max-height:none !important;object-fit:contain !important;object-position:center center !important}
 }
+
+/* Final desktop/tablet gallery expansion: near full-height image container */
+@media(min-width:761px){
+ .council-page .council-hero{
+  grid-template-columns:minmax(240px,.42fr) minmax(0,1.58fr) !important;
+  gap:clamp(22px,2.8vw,44px) !important;
+  align-items:stretch !important;
+  min-height:clamp(600px,62vw,900px) !important;
+  height:auto !important;
+  padding-top:clamp(18px,2vw,30px) !important;
+  padding-bottom:clamp(18px,2vw,30px) !important;
+  padding-left:clamp(24px,4vw,64px) !important;
+  padding-right:clamp(24px,4vw,64px) !important;
+ }
+ .council-page .council-hero-copy{
+  align-self:center !important;
+  width:100% !important;
+  max-width:430px !important;
+  min-width:0 !important;
+ }
+ .council-page .council-hero .council-hero-portrait:has(.council-couple-frame){
+  display:flex !important;
+  flex-direction:column !important;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:8px !important;
+ }
+ .council-page .council-hero .council-couple-frame{
+  display:block !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  overflow:hidden !important;
+ }
+ .council-page .council-hero .council-couple-frame img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+ }
+}
+@media(min-width:1400px){
+ .council-page .council-hero{
+  grid-template-columns:minmax(300px,.38fr) minmax(0,1.62fr) !important;
+  min-height:clamp(700px,58vw,980px) !important;
+ }
+ .council-page .council-hero-copy{max-width:480px !important}
+}
