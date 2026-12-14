@@ -1,0 +1,89 @@
+/* Campaign Council — responsive editorial layout */
+.council-page{background:#f8f8f4;color:#183c2b}
+.council-page .site-header{background:#fff}
+.council-page .nav{gap:12px}
+.council-page .nav a.active{color:#0d7042}
+.council-page .council-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.05fr .85fr;align-items:center;gap:6vw;min-height:590px;padding:64px clamp(22px,8vw,118px);background:linear-gradient(120deg,#073c2a 0%,#0b5638 54%,#123e32 100%);color:#fff}
+.council-hero:before{content:"";position:absolute;z-index:-1;width:570px;height:570px;border:1px solid #ffffff18;border-radius:50%;right:7%;top:-22%;box-shadow:0 0 0 38px #ffffff08,0 0 0 88px #ffffff05}
+.council-hero-copy{position:relative;z-index:1;max-width:650px}
+.council-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:#d5b76b;font-size:.69rem;font-weight:900;letter-spacing:.16em}
+.council-eyebrow span{width:8px;height:8px;border-radius:50%;background:#ed9a24;box-shadow:0 0 0 5px #ed9a242b}
+.council-overline{margin:0 0 10px;color:#c9d9ce;font-size:.76rem;font-weight:800;letter-spacing:.19em}
+.council-hero h1{margin:0;color:#fff;font-family:var(--serif);font-size:clamp(3.3rem,7vw,6.4rem);font-weight:500;line-height:.98;letter-spacing:-.055em}
+.council-hero h1 em{color:#f1bd59}
+.council-intro{max-width:550px;margin:24px 0;color:#e1ece5;font-size:1.02rem;line-height:1.8}
+.council-hero-rule{display:flex;align-items:center;gap:12px;margin:30px 0;color:#d6c18d;font-size:.65rem;font-weight:850;letter-spacing:.12em}
+.council-hero-rule i{display:block;width:36px;height:2px;background:#ed9a24}
+.council-hero-link{display:inline-flex;align-items:center;gap:30px;margin-top:10px;padding:13px 18px;border:1px solid #ffffff60;border-radius:3px;color:#fff;font-size:.83rem;font-weight:800}
+.council-hero-link b{color:#f1bd59}
+.council-hero-portrait{position:relative;z-index:1;max-width:410px;justify-self:center;width:100%;padding:12px;border:1px solid #d4b96b80;background:#ffffff0b;box-shadow:22px 22px 0 #e69a2830}
+.council-portrait-frame{height:420px;overflow:hidden;background:#dce7dc}
+.council-portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.council-portrait-caption{padding:15px 8px 7px;text-align:center}
+.council-portrait-caption span,.council-portrait-caption strong,.council-portrait-caption small{display:block}
+.council-portrait-caption span{color:#edc66d;font-size:.59rem;font-weight:900;letter-spacing:.16em}
+.council-portrait-caption strong{margin:6px 0;color:#fff;font-size:.85rem;letter-spacing:.04em}
+.council-portrait-caption small{color:#d1ddd5;font-size:.69rem}
+.council-hero-watermark{position:absolute;z-index:-1;right:2%;bottom:-100px;color:#ffffff08;font-family:var(--serif);font-size:23rem;font-weight:900;line-height:1}
+.council-opening{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center;padding:66px clamp(22px,9vw,130px);background:#fff}
+.council-opening h2,.council-section-heading h2,.council-closing h2{margin:0;color:#16452f;font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.7rem);font-weight:500;line-height:1.06}
+.council-opening h2 em{color:#d48b22}
+.council-opening>p{max-width:700px;margin:0;color:#68746b;line-height:1.9}
+.council-section{padding:76px clamp(20px,8vw,116px)}
+.council-leadership{background:#f5f7f2}
+.council-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 32px}
+.council-section-heading h2{font-size:clamp(2rem,4vw,3.2rem)}
+.council-section-heading>div>p:last-child{margin:10px 0 0;color:#6f7b71}
+.council-section-mark{color:#d9e3d8;font-family:var(--serif);font-size:4rem;line-height:1}
+.council-leadership-feature{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:center;max-width:1000px;margin:0 auto 22px;padding:20px;background:#fff;border:1px solid #e1e9df;box-shadow:0 16px 40px #173d2a0c}
+.council-leader-photo{height:280px;overflow:hidden;background:#e2e9e1}
+.council-leader-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.council-role-tag{display:inline-block;color:#b47b1c;font-size:.63rem;font-weight:900;letter-spacing:.12em;line-height:1.5}
+.council-leader-details h3{margin:9px 0 3px;color:#15452e;font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.65rem);font-weight:600;line-height:1.12}
+.council-credentials{margin:0;color:#718073;font-size:.82rem;font-weight:700}
+.council-profile-prompt{margin:22px 0 8px;color:#68766b;line-height:1.7}
+.council-profile-status{display:inline-block;padding:7px 10px;background:#edf5ed;color:#23653d;font-size:.68rem;font-weight:800}
+.council-placeholder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:auto}
+.council-placeholder-card{min-height:178px;padding:22px;background:#fff;border:1px solid #e3e9e1}
+.council-placeholder-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:15px;border:1px dashed #c7d5c7;border-radius:50%;color:#348052;font-size:1.2rem}
+.council-placeholder-card h3{margin:7px 0;color:#1b4a32;font-family:var(--serif);font-size:1.35rem}
+.council-placeholder-card p{margin:0;color:#788278;font-size:.8rem}
+.council-party{background:#fff}
+.council-directory-panel{max-width:1000px;margin:auto;border:1px solid #e4e8df;background:#fafbf8}
+.council-directory-banner{display:flex;align-items:center;gap:20px;padding:23px 27px;background:#164a32;color:#fff}
+.council-directory-banner span{color:#edc56c;font-size:.65rem;font-weight:900;letter-spacing:.14em}
+.council-directory-banner strong{font-family:var(--serif);font-size:1.45rem;font-weight:500}
+.council-directory-empty{padding:55px 20px;text-align:center}
+.council-directory-empty span{color:#245d3c;font-weight:850}
+.council-directory-empty p{max-width:520px;margin:8px auto 0;color:#798379;font-size:.86rem}
+.council-advisers{background:#f5f1e8}
+.council-adviser-stage{display:flex;align-items:center;gap:24px;max-width:1000px;margin:0 auto 18px;padding:28px;background:linear-gradient(110deg,#183f2d,#285d3e);color:#fff}
+.council-adviser-emblem{display:grid;place-items:center;flex:0 0 62px;height:62px;border:1px solid #e9c46c;border-radius:50%;color:#edc56c;font-size:1.8rem}
+.council-adviser-stage h3{margin:0;color:#fff;font-family:var(--serif);font-size:1.7rem;font-weight:500}
+.council-adviser-stage p{margin:5px 0 0;color:#d5e1d8;font-size:.84rem}
+.council-profile-grid{max-width:1000px;margin:auto;padding:26px;border:1px dashed #cfc5ad;background:#ffffff8c;text-align:center}
+.council-profile-empty{color:#77796f;font-size:.85rem}
+.council-directorates{background:#fff}
+.council-directorate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.council-directorate-card{padding:27px 24px;border:1px solid #e4e9e2;border-top:4px solid #187144;background:#fbfcfa}
+.council-directorate-card>span{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border-radius:50%;background:#eaf2e9;color:#17633b;font-family:var(--serif);font-size:1.2rem}
+.council-directorate-card h3{margin:0 0 9px;color:#184b32;font-family:var(--serif);font-size:1.55rem;font-weight:600}
+.council-directorate-card p{min-height:52px;color:#748075;font-size:.84rem;line-height:1.7}
+.council-directorate-card small{color:#b17b24;font-size:.59rem;font-weight:900;letter-spacing:.1em}
+.council-grassroots{background:#f5f7f2}
+.council-grassroots-band{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.council-grassroots-band>div{padding:24px;background:#174a32;color:#fff}
+.council-grassroots-band>div:nth-child(2){background:#5d3c79}
+.council-grassroots-band>div:nth-child(3){background:#a86b20}
+.council-grassroots-band strong,.council-grassroots-band span{display:block}
+.council-grassroots-band strong{font-family:var(--serif);font-size:1.7rem}
+.council-grassroots-band span{margin-top:5px;color:#f0eee6;font-size:.76rem}
+.council-grassroots-note{max-width:780px;margin:18px auto 0;color:#758075;text-align:center;font-size:.83rem;line-height:1.7}
+.council-closing{padding:74px 22px;text-align:center;background:linear-gradient(120deg,#103c2b,#1b5b3c);color:#fff}
+.council-closing h2{color:#fff}
+.council-closing>p:not(.council-eyebrow){color:#d7e4da}
+.council-closing a{display:inline-flex;gap:25px;margin-top:12px;padding:13px 18px;border:1px solid #ffffff80;color:#fff;font-size:.82rem;font-weight:800}
+.council-closing a b{color:#f1bd59}
+@media(max-width:900px){.council-page .home-nav{gap:9px}.council-hero{grid-template-columns:1fr .8fr;gap:28px}.council-portrait-frame{height:360px}}
+@media(max-width:760px){.council-page .site-header{position:relative}.council-page .menu-toggle{display:block;background:#126b43;color:#fff;border-radius:12px;width:58px;height:58px}.council-page .home-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:78vh;overflow:auto;padding:14px 20px 22px;background:#fff;box-shadow:0 18px 30px #132d1e25;z-index:30}.council-page .home-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}.council-page .home-nav>a,.council-page .home-nav .nav-dropdown summary{padding:13px 5px;border-bottom:1px solid #e8ece7;font-size:.92rem}.council-page .home-nav .nav-donate{margin-top:12px;padding:13px;text-align:center;border:0}.council-hero{grid-template-columns:1fr;padding:48px 22px 54px;gap:35px}.council-hero-copy{max-width:none}.council-hero-portrait{width:min(82%,360px);justify-self:center}.council-portrait-frame{height:370px}.council-opening{grid-template-columns:1fr;gap:17px;padding:48px 24px}.council-section{padding:54px 20px}.council-section-heading{align-items:flex-start}.council-section-mark{font-size:3rem}.council-leadership-feature{grid-template-columns:1fr;gap:20px;padding:14px}.council-leader-photo{height:320px;max-width:330px;width:100%;margin:auto}.council-placeholder-grid,.council-directorate-grid{grid-template-columns:1fr}.council-placeholder-card{min-height:0}.council-adviser-stage{align-items:flex-start;padding:22px}.council-grassroots-band{grid-template-columns:1fr}.council-directory-banner{align-items:flex-start;flex-direction:column;gap:5px}.council-hero-watermark{font-size:14rem;bottom:-45px}}
+@media(max-width:420px){.council-hero h1{font-size:3.25rem}.council-portrait-frame{height:330px}.council-hero-rule{align-items:flex-start;flex-direction:column}.council-adviser-emblem{flex-basis:45px;height:45px}.council-adviser-stage h3{font-size:1.4rem}}
