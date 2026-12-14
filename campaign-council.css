@@ -541,3 +541,30 @@
  }
  .council-page .council-hero-copy{max-width:480px !important}
 }
+
+/* Desktop campaign gallery: enlarged portrait-style frame, artwork fills the frame */
+@media(min-width:761px){
+ .council-page .council-hero{
+  grid-template-columns:minmax(240px,.38fr) minmax(0,1.62fr) !important;
+  min-height:clamp(760px,72vw,1080px) !important;
+  align-items:stretch !important;
+ }
+ .council-page .council-hero .council-hero-portrait:has(.council-couple-frame){
+  width:100% !important;height:100% !important;min-height:0 !important;
+  align-self:stretch !important;padding:10px !important;
+ }
+ .council-page .council-hero .council-couple-frame{
+  width:100% !important;height:100% !important;min-height:0 !important;
+  aspect-ratio:unset !important;overflow:hidden !important;background:#063b08;
+ }
+ .council-page .council-hero .council-couple-frame img{
+  width:100% !important;height:100% !important;max-width:none !important;
+  max-height:none !important;object-fit:cover !important;object-position:center center !important;
+ }
+}
+@media(min-width:1400px){
+ .council-page .council-hero{
+  min-height:clamp(850px,68vw,1160px) !important;
+  grid-template-columns:minmax(280px,.36fr) minmax(0,1.64fr) !important;
+ }
+}
