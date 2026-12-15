@@ -173,7 +173,7 @@ async function initialise() {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm");
   client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY, {
     db: { schema: "arise_site" },
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" }
   });
   client.auth.onAuthStateChange((event) => {
     if (event === "PASSWORD_RECOVERY") { recoveryMode = true; showPasswordRecovery(); return; }
@@ -192,6 +192,17 @@ async function initialise() {
       window.setTimeout(() => checkAuth(), 0);
     }
   });
+  // The recovery route also checks the verified session after Supabase has
+  // processed the incoming email link. This avoids relying on the event alone.
+  if (new URLSearchParams(window.location.search).get("mode") === "recovery") {
+    const { data: { session }, error } = await client.auth.getSession();
+    if (session && !error) {
+      recoveryMode = true;
+      showPasswordRecovery();
+    } else {
+      authSay("The recovery link could not be verified in this browser. Request a fresh link and open it in the same browser.", "error");
+    }
+  }
   $("#login-form").addEventListener("submit", login);
   $("#recovery-form").addEventListener("submit", completePasswordRecovery);
   $("#signout").addEventListener("click", async () => { await client.auth.signOut(); });
@@ -340,7 +351,7 @@ async function requestPasswordReset() {
   button.disabled = true;
   authSay("Sending password recovery email…");
   try {
-    const redirectTo = "https://samdiok.github.io/Benue-Arise-for-Hon/admin.html";
+    const redirectTo = "https://samdiok.github.io/Benue-Arise-for-Hon/admin.html?mode=recovery";
     const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (error) throw error;
     authSay("If this email belongs to an account, a fresh recovery link has been sent. Check your inbox and spam folder.");
