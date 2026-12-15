@@ -412,8 +412,17 @@ async function login(event) {
       authSay(message, "error");
       return;
     }
-    authSay("✓ Signed in successfully. Opening your dashboard…", "success");
+    authSay("✓ Password accepted. Verifying administrator access…", "success");
+    // INITIAL_SESSION may still be checking the pre-login anonymous session.
+    // Run a fresh check after that first check settles so it cannot swallow
+    // the post-login dashboard transition.
     await checkAuth();
+    if ($("#cms-panel").hidden) {
+      await checkAuth();
+    }
+    if (!$("#cms-panel").hidden) {
+      authSay("✓ Administrator access verified. Dashboard opened.", "success");
+    }
   } catch (error) {
     authSay(error.message || "Sign in failed. Please try again.", "error");
   } finally {
