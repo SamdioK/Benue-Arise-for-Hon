@@ -1,4 +1,10 @@
 const cfg = window.ARISE_CONFIG || {};
+// Capture the recovery marker before Supabase processes and cleans the URL.
+const recoveryLinkDetected = (() => {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const query = new URLSearchParams(window.location.search);
+  return params.get("type") === "recovery" || query.get("type") === "recovery" || query.get("mode") === "recovery";
+})();
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -194,13 +200,15 @@ async function initialise() {
   });
   // The recovery route also checks the verified session after Supabase has
   // processed the incoming email link. This avoids relying on the event alone.
-  if (new URLSearchParams(window.location.search).get("mode") === "recovery") {
+  if (recoveryLinkDetected) {
     const { data: { session }, error } = await client.auth.getSession();
     if (session && !error) {
       recoveryMode = true;
       showPasswordRecovery();
+    } else if (error) {
+      authSay("Supabase could not verify this recovery link: " + error.message, "error");
     } else {
-      authSay("The recovery link could not be verified in this browser. Request a fresh link and open it in the same browser.", "error");
+      authSay("The recovery link reached the portal, but Supabase did not establish a recovery session. The email template redirect must point to the recovery URL.", "error");
     }
   }
   $("#login-form").addEventListener("submit", login);
