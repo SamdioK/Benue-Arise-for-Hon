@@ -343,7 +343,7 @@ function showPasswordRecovery() {
 async function requestPasswordReset() {
   const emailInput = $("#login-form [name=email]");
   const email = String(emailInput?.value || "").trim().toLowerCase();
-  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     authSay("Enter a valid administrator email address to receive the reset link.", "error");
     emailInput?.focus();
     return;
