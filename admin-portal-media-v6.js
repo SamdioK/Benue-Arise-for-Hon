@@ -390,6 +390,12 @@ async function login(event) {
       password: String(values.get("password") || "")
     });
     if (error) throw error;
+    // Wait for any INITIAL_SESSION check started during page load to finish.
+    // Then perform a fresh access check using the newly authenticated session.
+    const pendingSessionCheck = authCheckInFlight;
+    if (pendingSessionCheck) {
+      try { await pendingSessionCheck; } catch (_) { /* fresh check below reports the actionable error */ }
+    }
     await checkAuth();
   } catch (error) {
     authSay(error.message || "Sign in failed.");
