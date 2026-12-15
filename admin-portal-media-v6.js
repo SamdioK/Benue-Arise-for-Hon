@@ -194,7 +194,7 @@ async function initialise() {
     }
     // Token refreshes are not sign-in/sign-out events. Do not re-run the
     // administrator gate on every refresh; it caused overlapping UI checks.
-    if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "USER_UPDATED") {
+    if (event === "INITIAL_SESSION" || event === "USER_UPDATED") {
       window.setTimeout(() => checkAuth(), 0);
     }
   });
@@ -426,90 +426,84 @@ async function checkAuth() {
   if (!client) return;
   if (authCheckInFlight) return authCheckInFlight;
   authCheckInFlight = (async () => {
-    const { data, error: userError } = await client.auth.getUser();
-    if (userError) {
-      // A transient network failure must not visually sign an active admin out.
-      if (!currentUser) authSay("Could not verify the session yet: " + userError.message);
-      return;
-    }
-    const user = data?.user;
-    if (!user) {
-      currentUser = null; currentRole = null;
-      $("#auth-panel").hidden = false; $("#cms-panel").hidden = true;
-      return;
-    }
-    currentUser = user;
-    const [{ data: admin, error: adminError }, { data: manager, error: managerError }] = await Promise.all([
-      client.from("admins").select("user_id,role").eq("user_id", user.id).maybeSingle(),
-      client.from("profile_managers").select("user_id,display_name,email").eq("user_id", user.id).maybeSingle()
-    ]);
-    // A valid administrator row is sufficient for full access. A
-    // profile-manager lookup failure must never block the main admin portal.
-    if (adminError) {
-      authSay("Your password was accepted, but administrator access could not be verified: " + adminError.message, "error");
-      return;
-    }
-    if (!admin && managerError) {
-      authSay("Your password was accepted, but the profile-manager access check failed: " + managerError.message, "error");
-      return;
-    }
-    if (!admin && !manager) {
-      currentRole = null;
-      $("#auth-panel").hidden = false; $("#cms-panel").hidden = true;
-      $("#admin-menu-toggle")?.setAttribute("hidden", "");
-      authSay("This signed-in account is not authorised to administer this portal.");
-      return;
-    }
-    currentRole = admin ? admin.role : "profile_manager";
-    $("#auth-panel").hidden = true; $("#cms-panel").hidden = false;
-    $("#admin-menu-toggle")?.removeAttribute("hidden");
-    $("#signed-in-as").textContent = "Signed in as " + (user.email || "authorised user") + " · " + (admin ? admin.role : "Profile Manager");
-    const isManager = !admin && !!manager;
-    const adminMenu = $("#admin-menu");
-    if (adminMenu) {
-      adminMenu.querySelectorAll("[data-admin-module]").forEach(item => {
-        item.hidden = isManager && item.dataset.adminModule !== "profile_records";
-      });
-      adminMenu.querySelectorAll("[data-admin-target]").forEach(item => {
-        item.hidden = isManager && item.dataset.adminTarget !== "#profile-video-manager" && item.dataset.adminTarget !== "#cms-panel";
-      });
-      adminMenu.querySelectorAll(".admin-menu-group").forEach(group => {
-        group.hidden = !group.querySelector("button:not([hidden]), a:not([hidden])");
-      });
-    }
-  const commercePanel = $("#commerce-admin-panel");
-  if (commercePanel) commercePanel.hidden = isManager;
-  window.dispatchEvent(new Event("arise-admin-ready"));
-    $("#crowdfunding-admin-panel").hidden = isManager;
-    document.querySelectorAll('a[href="#crowdfunding-admin-panel"]').forEach(link => { link.hidden = isManager; });
-    $("#profile-manager-users").hidden = isManager;
-    $("#site-assets-manager").hidden = isManager;
-    $("#campaign-audio-manager").hidden = isManager;
-    $("#playlist-track-manager").hidden = isManager;
-    $("#gallery-media-manager").hidden = isManager;
-    $("#content-type").disabled = isManager;
-    if (isManager) {
-      $("#content-type").value = "profile_records";
-      activeModule = modules.profile_records;
-      $("#new-record").textContent = "+ New profile record";
-      $("#cms-panel .cms-top h2").textContent = "Profile Manager workspace";
-      $("#cms-panel .admin-note").textContent = "Profile Manager access: manage the candidate’s profile records only. Save content as Draft until it has been checked and approved for publication.";
-    } else {
-      $("#new-record").textContent = "+ New record";
-      $("#cms-panel .cms-top h2").textContent = "Manage portal content";
-    }
-    const selectedModule = modules[$("#content-type").value];
-    if (selectedModule) $("#new-record").textContent = "+ New " + (isManager ? "profile record" : selectedModule.label);
-    await loadList();
-    $("#quote-moderation-panel").hidden = isManager;
-    if (!isManager) {
-      await loadQuoteModerationQueue();
-      await loadSiteAssets();
-      await loadProfileManagers();
-    initCouncilProfileManager();
-    await loadCouncilProfiles();
-      await loadPlaylistComposer();
-      await loadCrowdfundingManager();
+    try {
+      const { data, error: userError } = await client.auth.getUser();
+      if (userError) throw new Error("Session verification failed: " + userError.message);
+      const user = data?.user;
+      if (!user) {
+        currentUser = null; currentRole = null;
+        $("#auth-panel").hidden = false; $("#cms-panel").hidden = true;
+        return;
+      }
+      currentUser = user;
+      const { data: admin, error: adminError } = await client
+        .from("admins").select("user_id,role").eq("user_id", user.id).maybeSingle();
+      if (adminError) throw new Error("Administrator access lookup failed: " + adminError.message);
+      let manager = null;
+      if (!admin) {
+        const { data, error } = await client
+          .from("profile_managers").select("user_id,display_name,email").eq("user_id", user.id).maybeSingle();
+        if (error) throw new Error("Profile-manager access lookup failed: " + error.message);
+        manager = data;
+      }
+      if (!admin && !manager) {
+        currentRole = null;
+        $("#auth-panel").hidden = false; $("#cms-panel").hidden = true;
+        $("#admin-menu-toggle")?.setAttribute("hidden", "");
+        authSay("Your password was accepted, but this account is not on the portal administrator allowlist.", "error");
+        return;
+      }
+      currentRole = admin ? admin.role : "profile_manager";
+      const isManager = !admin && !!manager;
+      $("#auth-panel").hidden = true;
+      $("#cms-panel").hidden = false;
+      $("#admin-menu-toggle")?.removeAttribute("hidden");
+      $("#signed-in-as").textContent = "Signed in as " + (user.email || "authorised user") + " · " + (admin ? admin.role : "Profile Manager");
+      authSay("✓ Administrator access verified. Dashboard opened.", "success");
+
+      const adminMenu = $("#admin-menu");
+      if (adminMenu) {
+        adminMenu.querySelectorAll("[data-admin-module]").forEach(item => { item.hidden = isManager && item.dataset.adminModule !== "profile_records"; });
+        adminMenu.querySelectorAll("[data-admin-target]").forEach(item => { item.hidden = isManager && item.dataset.adminTarget !== "#profile-video-manager" && item.dataset.adminTarget !== "#cms-panel"; });
+        adminMenu.querySelectorAll(".admin-menu-group").forEach(group => { group.hidden = !group.querySelector("button:not([hidden]), a:not([hidden])"); });
+      }
+      const commercePanel = $("#commerce-admin-panel");
+      if (commercePanel) commercePanel.hidden = isManager;
+      window.dispatchEvent(new Event("arise-admin-ready"));
+      $("#crowdfunding-admin-panel").hidden = isManager;
+      document.querySelectorAll('a[href="#crowdfunding-admin-panel"]').forEach(link => { link.hidden = isManager; });
+      $("#profile-manager-users").hidden = isManager;
+      $("#site-assets-manager").hidden = isManager;
+      $("#campaign-audio-manager").hidden = isManager;
+      $("#playlist-track-manager").hidden = isManager;
+      $("#gallery-media-manager").hidden = isManager;
+      $("#content-type").disabled = isManager;
+      if (isManager) {
+        $("#content-type").value = "profile_records";
+        activeModule = modules.profile_records;
+        $("#new-record").textContent = "+ New profile record";
+        $("#cms-panel .cms-top h2").textContent = "Profile Manager workspace";
+        $("#cms-panel .admin-note").textContent = "Profile Manager access: manage the candidate’s profile records only. Save content as Draft until it has been checked and approved for publication.";
+      } else {
+        $("#new-record").textContent = "+ New record";
+        $("#cms-panel .cms-top h2").textContent = "Manage portal content";
+      }
+      const selectedModule = modules[$("#content-type").value];
+      if (selectedModule) $("#new-record").textContent = "+ New " + (isManager ? "profile record" : selectedModule.label);
+      await loadList();
+      $("#quote-moderation-panel").hidden = isManager;
+      if (!isManager) {
+        await loadQuoteModerationQueue();
+        await loadSiteAssets();
+        await loadProfileManagers();
+        initCouncilProfileManager();
+        await loadCouncilProfiles();
+        await loadPlaylistComposer();
+        await loadCrowdfundingManager();
+      }
+    } catch (error) {
+      console.error("Benue Arise admin access error:", error);
+      authSay(error?.message || "The administrator dashboard could not be opened. Please try again.", "error");
     }
   })();
   try { return await authCheckInFlight; }
@@ -1239,4 +1233,7 @@ function initCrowdfundingManager(){
  });
 }
 initCrowdfundingManager();
-initialise();
+initialise().catch(error => {
+  console.error("Benue Arise admin initialisation failed:", error);
+  authSay("The administrator portal could not initialise: " + (error?.message || "Check your internet connection and reload."), "error");
+});
