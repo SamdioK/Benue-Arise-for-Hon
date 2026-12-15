@@ -233,6 +233,19 @@ document.addEventListener("DOMContentLoaded", function () {
   modal.hidden = true;
   modal.innerHTML = '<div class="council-profile-backdrop" data-profile-close></div><section class="council-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="council-profile-name"><button class="council-profile-close" type="button" aria-label="Close profile" data-profile-close>×</button><div class="council-profile-portrait"><div class="council-profile-monogram" aria-hidden="true"></div><span>OFFICIAL PORTRAIT</span><small>Photograph to be added</small></div><div class="council-profile-copy"><p class="council-profile-kicker">BENUE ARISE FOR HON · 2027</p><h2 id="council-profile-name"></h2><p class="council-profile-role"></p><p class="council-profile-section"></p><p class="council-profile-note">The official photograph and approved biography will appear here when supplied by the Campaign Council.</p></div></section>';
   document.body.append(modal);
+  const councilPublishedProfiles = new Map();
+  (async () => {
+    try {
+      const cfg = window.ARISE_CONFIG || {};
+      if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) return;
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm");
+      const db = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY, {db:{schema:"arise_site"}});
+      window.__councilProfileStorageClient = db;
+      const {data,error}=await db.from("campaign_council_profiles").select("section_name,officer_name,designation,photo_path,biography").eq("status","published");
+      if(error)throw error;
+      (data||[]).forEach(row=>councilPublishedProfiles.set(row.officer_name.toLowerCase(),row));
+    } catch(error) { console.warn("Published council profiles could not be loaded.",error); }
+  })();
   const close = () => { modal.hidden = true; document.body.classList.remove("council-modal-open"); };
   modal.addEventListener("click", event => { if (event.target.hasAttribute("data-profile-close")) close(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });
@@ -243,6 +256,27 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.querySelector(".council-profile-role").textContent = button.dataset.profileRole;
     modal.querySelector(".council-profile-section").textContent = button.dataset.profileSection;
     modal.querySelector(".council-profile-monogram").textContent = initials(button.dataset.profileName);
+    const savedProfile = councilPublishedProfiles.get(button.dataset.profileName.toLowerCase());
+    const portrait = modal.querySelector(".council-profile-portrait");
+    const oldPhoto = portrait.querySelector(".council-profile-live-photo");
+    if (oldPhoto) oldPhoto.remove();
+    const monogram = modal.querySelector(".council-profile-monogram");
+    monogram.hidden = !savedProfile?.photo_path;
+    portrait.querySelector("small").textContent = savedProfile?.photo_path ? "Official campaign portrait" : "Photograph to be added";
+    if (savedProfile?.photo_path) {
+      const cfg = window.ARISE_CONFIG || {};
+      const db = window.__councilProfileStorageClient;
+      if (db) {
+        const {data:{publicUrl}} = db.storage.from("site-assets").getPublicUrl(savedProfile.photo_path);
+        const img = document.createElement("img"); img.className = "council-profile-live-photo";
+        img.src = publicUrl; img.alt = "Portrait of " + savedProfile.officer_name;
+        img.style.cssText = "width:142px;height:142px;object-fit:cover;border-radius:50%;border:3px solid #edbd60";
+        portrait.insertBefore(img, portrait.querySelector("span"));
+      }
+    }
+    const note = modal.querySelector(".council-profile-note");
+    note.textContent = savedProfile?.biography || "Professional biography has not been provided.";
+    if (savedProfile?.designation) modal.querySelector(".council-profile-role").textContent = savedProfile.designation;
     modal.hidden = false;
     document.body.classList.add("council-modal-open");
     modal.querySelector(".council-profile-close").focus();
