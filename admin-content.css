@@ -241,3 +241,6 @@ body.admin-menu-open{overflow:hidden}
 .crowdfunding-admin-table td{color:#435249}
 .crowdfunding-admin-panel .admin-record{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px;border-bottom:1px solid #edf0ed}
 @media(max-width:760px){.crowdfunding-admin-grid{grid-template-columns:1fr}.crowdfunding-admin-stats{grid-template-columns:1fr}.crowdfunding-admin-head{display:block}.crowdfunding-admin-head button{margin-top:10px}.crowdfunding-form-row{grid-template-columns:1fr}}
+
+#auth-status[data-state="success"]{color:#126b43;font-weight:800;background:#edf8f0;border-left:3px solid #16834d;padding:10px 12px;border-radius:5px}
+#auth-status[data-state="error"]{color:#a32121;font-weight:750;background:#fff1f1;border-left:3px solid #c83b3b;padding:10px 12px;border-radius:5px}
