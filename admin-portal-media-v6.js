@@ -193,7 +193,6 @@ async function initialise() {
     }
   });
   $("#login-form").addEventListener("submit", login);
-  $("#forgot-password").addEventListener("click", requestPasswordReset);
   $("#recovery-form").addEventListener("submit", completePasswordRecovery);
   $("#signout").addEventListener("click", async () => { await client.auth.signOut(); });
   const activateModule = (moduleKey) => {
@@ -1214,5 +1213,31 @@ function initCrowdfundingManager(){
   cfStatus(error?error.message:"Campaign settings saved. Public collections still depend on an approved payment provider.");if(!error)await loadCrowdfundingManager();
  });
 }
+const forgotPasswordButton = $("#forgot-password");
+forgotPasswordButton?.addEventListener("click", async () => {
+  if (forgotPasswordButton.disabled) return;
+  forgotPasswordButton.disabled = true;
+  authSay("Preparing secure password recovery…");
+  try {
+    // Keep password recovery independently clickable even if the main
+    // dashboard initialisation has not completed yet.
+    if (!client) {
+      if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
+        throw new Error("Supabase configuration is unavailable. Reload the portal and try again.");
+      }
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm");
+      client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY, {
+        db: { schema: "arise_site" },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+      });
+    }
+    await requestPasswordReset();
+  } catch (error) {
+    authSay(error?.message || "Password recovery could not be started. Please reload and try again.");
+  } finally {
+    forgotPasswordButton.disabled = false;
+  }
+});
+
 initCrowdfundingManager();
 initialise();
