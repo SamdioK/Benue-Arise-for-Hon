@@ -104,7 +104,7 @@ async function loadCouncilRoster(){
    const p=entry.querySelector("p")?.textContent||"";
    p.split(/\\s*;\\s*/).forEach(chunk=>{
     const m=chunk.match(/^(.+?)\\s+[—–-]\\s+(.+)$/);if(!m)return;
-    m[2].split(/\\s+and\\s+/i).flatMap(x=>x.split(/,\\s+(?=[A-Z][a-z])/)).forEach(name=>{
+    m[2].split(/\\s+and\\s+/i).flatMap(x=>x.split(/,\\s+(?!Esq\\.?\\b|JP\\b|PhD\\b|SAN\\b|Rtd\\.?\\b)(?=[A-Z][a-z])/i)).forEach(name=>{
      name=name.trim();if(name)councilRoster.push({section:title,name,role:m[1].trim()});
     });
    });
