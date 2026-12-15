@@ -83,6 +83,96 @@ let recoveryMode = new URLSearchParams(window.location.hash.slice(1)).get("type"
 const say = (message) => { const node = $("#cms-status"); if (node) node.textContent = message; };
 const authSay = (message) => { const node = $("#auth-status"); if (node) node.textContent = message; };
 
+
+let councilRoster=[];
+let councilEditingId=null;
+function councilStatus(message){const n=$("#council-profile-status");if(n)n.textContent=message;}
+async function loadCouncilRoster(){
+ const section=$("#council-profile-section"),officer=$("#council-profile-officer");
+ section.innerHTML='<option value="">Select a section</option>';
+ try{
+  const response=await fetch("campaign-council.html",{cache:"no-store"});
+  if(!response.ok)throw new Error("Could not load the official Campaign Council directory.");
+  const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+  councilRoster=[];
+  doc.querySelectorAll(".council-directorate-entry").forEach(entry=>{
+   const title=entry.querySelector("h3")?.textContent.trim();if(!title)return;
+   const p=entry.querySelector("p")?.textContent||"";
+   p.split(/\\s*;\\s*/).forEach(chunk=>{
+    const m=chunk.match(/^(.+?)\\s+[—–-]\\s+(.+)$/);if(!m)return;
+    let names=m[2].split(/\\s+and\\s+/i).flatMap(x=>x.split(/,\\s+(?=[A-Z][a-z])/));
+    names.forEach(name=>{name=name.trim();if(name)councilRoster.push({section:title,name,role:m[1].trim()});});
+   });
+   const small=entry.querySelector("small");
+   if(small){const raw=small.textContent.replace(/^MEMBERS\\s*\\/\\s*ADDITIONAL DETAILS\\s*/i,"");raw.split(/\\s*[·•]\\s*/).forEach(name=>{name=name.trim();if(name&&!/contained in official files|referenced as contained|thousands of members|additional members/i.test(name))councilRoster.push({section:title,name,role:"Member"});});}
+  });
+  [...new Set(councilRoster.map(x=>x.section))].forEach(name=>section.add(new Option(name,name)));
+  officer.innerHTML='<option value="">Select a section first</option>';officer.disabled=true;
+ }catch(error){section.innerHTML='<option value="">Directory unavailable</option>';councilStatus(error.message);}
+}
+function updateCouncilOfficers(){
+ const section=$("#council-profile-section").value,select=$("#council-profile-officer");
+ select.innerHTML='<option value="">Select an officer</option>';
+ councilRoster.filter(x=>x.section===section).forEach(x=>select.add(new Option(x.name,x.name)));
+ select.disabled=!section;
+}
+async function loadCouncilProfiles(){
+ const box=$("#council-profile-existing");if(!box||!client||currentRole==="profile_manager")return;
+ const {data,error}=await client.from("campaign_council_profiles").select("*").order("section_name").order("officer_name");
+ if(error){box.textContent="Profile records unavailable: "+error.message;return;}
+ if(!data?.length){box.innerHTML="<p>No council profiles saved yet.</p>";return;}
+ box.innerHTML=data.map(row=>'<div class="admin-record"><strong>'+esc(row.officer_name)+'</strong><small>'+esc(row.section_name)+' · '+esc(row.designation)+' · '+esc(row.status)+'</small><button type="button" class="btn btn-light" data-council-edit="'+esc(row.id)+'">Edit</button></div>').join("");
+ box.querySelectorAll("[data-council-edit]").forEach(b=>b.addEventListener("click",()=>editCouncilProfile(data.find(x=>x.id===b.dataset.councilEdit))));
+}
+async function editCouncilProfile(row){
+ if(!row)return;councilEditingId=row.id;
+ $("#council-profile-section").value=row.section_name;updateCouncilOfficers();
+ $("#council-profile-officer").value=row.officer_name;$("#council-profile-designation").value=row.designation;
+ $("#council-profile-bio").value=row.biography||"";
+ $("#council-profile-form").dataset.photoPath=row.photo_path;
+ councilStatus("Editing "+row.officer_name+". Leave the photograph empty to keep the existing one.");
+ $("#council-profile-form").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function saveCouncilProfile(status){
+ const section=$("#council-profile-section").value,name=$("#council-profile-officer").value;
+ const designation=$("#council-profile-designation").value.trim(),file=$("#council-profile-photo").files[0];
+ const form=$("#council-profile-form");let photoPath=form.dataset.photoPath||"";
+ if(!section||!name||!designation){councilStatus("Select a section and officer, then enter the designation.");return;}
+ if(status==="published"&&!file&&!photoPath){councilStatus("A photograph is required before publishing. You may save a draft without one.");return;}
+ const buttons=[$("#council-profile-draft"),$("#council-profile-publish")];buttons.forEach(b=>b.disabled=true);
+ councilStatus("Saving profile…");
+ try{
+  if(file){
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Use a JPG, PNG or WebP photograph.");
+   if(file.size>10*1024*1024)throw new Error("Photograph must not exceed 10 MB.");
+   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+   const safe=crypto.randomUUID()+"."+ext;photoPath="campaign-council/"+safe;
+   const {error:uploadError}=await client.storage.from("site-assets").upload(photoPath,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
+   if(uploadError)throw uploadError;
+  }
+  const payload={section_name:section,officer_name:name,designation,photo_path:photoPath,biography:$("#council-profile-bio").value.trim()||null,status,published_at:status==="published"?new Date().toISOString():null,created_by:currentUser.id};
+  const result=councilEditingId
+   ? await client.from("campaign_council_profiles").update(payload).eq("id",councilEditingId).select("id").single()
+   : await client.from("campaign_council_profiles").upsert(payload,{onConflict:"section_name,officer_name"}).select("id").single();
+  if(result.error)throw result.error;
+  councilEditingId=result.data.id;form.dataset.photoPath=photoPath;$("#council-profile-photo").value="";
+  councilStatus(status==="published"?"Profile published. It is now available to the public directory.":"Draft saved. It will not appear on the public directory.");
+  await loadCouncilProfiles();
+ }catch(error){councilStatus(error.message||"Could not save the council profile.");}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+function initCouncilProfileManager(){
+ $("#council-profile-section")?.addEventListener("change",updateCouncilOfficers);
+ $("#council-profile-officer")?.addEventListener("change",()=>{
+  const p=councilRoster.find(x=>x.section===$("#council-profile-section").value&&x.name===$("#council-profile-officer").value);
+  if(p)$("#council-profile-designation").value=p.role==="Director"?"Director of "+p.section:p.role+" — "+p.section;
+ });
+ $("#council-profile-draft")?.addEventListener("click",()=>saveCouncilProfile("draft"));
+ $("#council-profile-publish")?.addEventListener("click",()=>saveCouncilProfile("published"));
+ $("#council-profile-clear")?.addEventListener("click",()=>{councilEditingId=null;$("#council-profile-form").reset();delete $("#council-profile-form").dataset.photoPath;councilStatus("Form cleared.");});
+ loadCouncilRoster();
+}
+
 async function initialise() {
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
     authSay("Supabase browser configuration is missing.");
@@ -236,6 +326,8 @@ async function checkAuth() {
     await loadQuoteModerationQueue();
     await loadSiteAssets();
     await loadProfileManagers();
+    initCouncilProfileManager();
+    await loadCouncilProfiles();
     await loadPlaylistComposer();
     await loadCrowdfundingManager();
   }
