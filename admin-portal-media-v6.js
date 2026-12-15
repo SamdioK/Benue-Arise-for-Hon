@@ -84,7 +84,13 @@ let authCheckInFlight = null;
 let recoveryMode = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery" || new URLSearchParams(window.location.search).get("type") === "recovery" || new URLSearchParams(window.location.search).has("code");
 const say = (message) => { const node = $("#cms-status"); if (node) node.textContent = message; };
 
-const authSay = (message) => { const node = $("#auth-status"); if (node) node.textContent = message; };
+const authSay = (message, state = "info") => {
+  const node = $("#auth-status");
+  if (!node) return;
+  node.textContent = message;
+  node.dataset.state = state;
+  node.setAttribute("aria-live", "polite");
+};
 
 
 let councilRoster=[];
@@ -335,18 +341,24 @@ function showPasswordRecovery() {
 }
 
 async function requestPasswordReset() {
-  const email = String(new FormData($("#login-form")).get("email") || "").trim();
-  if (!email) { authSay("Enter your administrator email address first."); $("#login-form [name=email]").focus(); return; }
+  const emailInput = $("#login-form [name=email]");
+  const email = String(emailInput?.value || "").trim().toLowerCase();
+  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    authSay("Enter a valid administrator email address to receive the reset link.", "error");
+    emailInput?.focus();
+    return;
+  }
   const button = $("#forgot-password");
   button.disabled = true;
-  authSay("Sending password recovery email…");
+  authSay("Sending a secure password-reset link…");
   try {
     const redirectTo = "https://samdiok.github.io/Benue-Arise-for-Hon/admin.html";
     const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (error) throw error;
-    authSay("If this email belongs to an account, a fresh recovery link has been sent. Check your inbox and spam folder.");
+    authSay("Password-reset request accepted for " + email + ". Check that inbox and its spam folder. If no message arrives, the Supabase Auth email/SMTP configuration or redirect allowlist must be checked.", "success");
   } catch (error) {
-    authSay(error.message || "Could not send the recovery email.");
+    const message = error?.message || "Could not send the recovery email.";
+    authSay("Password-reset email could not be requested: " + message, "error");
   } finally { button.disabled = false; }
 }
 
@@ -381,20 +393,32 @@ async function login(event) {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button[type="submit"]');
+  const values = new FormData(form);
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  if (!email || !password) {
+    authSay("Enter both your administrator email and password.", "error");
+    return;
+  }
   button.disabled = true;
-  authSay("Signing in…");
+  button.textContent = "Signing in…";
+  authSay("Signing in securely…");
   try {
-    const values = new FormData(form);
-    const { error } = await client.auth.signInWithPassword({
-      email: String(values.get("email") || "").trim(),
-      password: String(values.get("password") || "")
-    });
-    if (error) throw error;
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (error) {
+      const message = /invalid login credentials|invalid email or password/i.test(error.message || "")
+        ? "Incorrect email or password. Check your details and try again."
+        : (error.message || "Sign in failed. Please try again.");
+      authSay(message, "error");
+      return;
+    }
+    authSay("✓ Signed in successfully. Opening your dashboard…", "success");
     await checkAuth();
   } catch (error) {
-    authSay(error.message || "Sign in failed.");
+    authSay(error.message || "Sign in failed. Please try again.", "error");
   } finally {
     button.disabled = false;
+    button.textContent = "Sign in";
   }
 }
 
@@ -419,8 +443,14 @@ async function checkAuth() {
       client.from("admins").select("user_id,role").eq("user_id", user.id).maybeSingle(),
       client.from("profile_managers").select("user_id,display_name,email").eq("user_id", user.id).maybeSingle()
     ]);
-    if (adminError || managerError) {
-      authSay("Your session is active, but the access check could not complete. Your workspace has been kept open; retry when connectivity returns.");
+    // A valid administrator row is sufficient for full access. A
+    // profile-manager lookup failure must never block the main admin portal.
+    if (adminError) {
+      authSay("Your password was accepted, but administrator access could not be verified: " + adminError.message, "error");
+      return;
+    }
+    if (!admin && managerError) {
+      authSay("Your password was accepted, but the profile-manager access check failed: " + managerError.message, "error");
       return;
     }
     if (!admin && !manager) {
