@@ -147,6 +147,19 @@
   <div class="playlist-save-row"><button id="save-playlist-tracks" class="btn btn-primary" type="button">Save playlist order</button><p id="playlist-track-status" role="status" aria-live="polite"></p></div>
 </section>
 <div class="admin-note"><strong>Broadcast security:</strong> This module manages public event details and playback URLs only. Never enter a stream key, provider API token, password or private ingest credential here. Those belong in a protected server-side streaming integration.</div><div class="admin-note">Save as Draft while content is being checked. Publish only after confirming accuracy, source evidence, consent and approval.</div>
+<section id="council-profile-manager" class="form-card" aria-labelledby="council-profile-heading">
+<h3 id="council-profile-heading">Campaign Council Profile Manager</h3>
+<p>Select the official directory section and officer, upload a portrait, and save as Draft or Publish. Biography is optional. Drafts are private; only published profiles appear on the public council directory.</p>
+<form id="council-profile-form">
+<label>Directory section<select id="council-profile-section" required><option value="">Loading directory…</option></select></label>
+<label>Officer name<select id="council-profile-officer" required disabled><option value="">Select a section first</option></select></label>
+<label>Designation<input id="council-profile-designation" required maxlength="180" placeholder="e.g. Director of Legal Services"></label>
+<label>Official photograph<input id="council-profile-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Professional biography (optional)<textarea id="council-profile-bio" rows="4" maxlength="5000" placeholder="Optional biography, qualifications and experience"></textarea></label>
+<div class="field-row"><button class="btn btn-light" type="button" id="council-profile-draft">Save as Draft</button><button class="btn btn-primary" type="button" id="council-profile-publish">Publish Profile</button><button class="btn btn-light" type="button" id="council-profile-clear">Clear</button></div>
+</form><p id="council-profile-status" role="status" aria-live="polite"></p>
+<div id="council-profile-existing" class="admin-record-list"></div>
+</section>
 <div class="cms-layout" id="content-workspace"><aside class="cms-sidebar"><label for="content-type" class="content-module-label">Content module</label>
 <select id="content-type" aria-label="Choose content module" class="content-module-select">
 <option value="news">Publications — News & publications</option>
