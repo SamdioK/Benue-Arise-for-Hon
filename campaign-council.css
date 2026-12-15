@@ -603,3 +603,14 @@
  .council-page .council-couple-frame{width:100%!important;height:auto!important;aspect-ratio:1536/1207!important;overflow:hidden!important}
  .council-page .council-couple-frame img{width:100%!important;height:auto!important;object-fit:contain!important}
 }
+
+/* Expandable, searchable-style name registers */
+.council-page .council-member-details{margin:14px 0;background:#fff;border:1px solid rgba(7,83,51,.14);border-radius:12px;overflow:hidden}
+.council-page .council-member-details summary{cursor:pointer;list-style:none;padding:17px 20px;background:linear-gradient(90deg,#075333,#0a6239);color:#fff;font-family:Georgia,serif;font-size:1.05rem;font-weight:700}
+.council-page .council-member-details summary::-webkit-details-marker{display:none}
+.council-page .council-member-details summary:after{content:"＋";float:right;color:#ffd08a;font-family:Arial,sans-serif}
+.council-page .council-member-details[open] summary:after{content:"−"}
+.council-page .council-member-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:16px 22px 20px 48px}
+.council-page .council-member-list li{padding:6px 4px;border-bottom:1px solid #f0e8dc;color:#344e40;font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}
+.council-page .council-member-list li span{display:inline-block;min-width:32px;margin-left:-32px;color:#d77c16;font-size:.7rem;font-weight:800}
+@media(max-width:600px){.council-page .council-member-list{grid-template-columns:1fr;padding-right:16px}}
