@@ -7,7 +7,7 @@
 <meta property="og:title" content="Campaign Council | Benue Arise for Hon">
 <meta property="og:description" content="The people, leadership and teams behind the Benue Arise movement.">
 <link rel="icon" href="https://atstsekevoozausbiqbi.supabase.co/storage/v1/object/public/site-assets/campaign/sdp-logo.jpg">
-<link rel="stylesheet" href="styles.css?v=campaign-council-20261215-1">
+<link rel="stylesheet" href="styles.css?v=campaign-council-20261215-directory-1">
 <link rel="stylesheet" href="campaign-council.css?v=campaign-council-20261215-1">
 <script src="config.js"></script><script defer src="portal.js?v=campaign-council-20261215-1"></script>
 <title>Campaign Council | Benue Arise for Hon</title>
@@ -101,4 +101,152 @@
 </section><section class="council-closing"><p class="council-eyebrow">BENUE ARISE FOR HON</p><h2>Many voices. One shared future.</h2><p>Meet the people contributing their time, experience and service to the movement.</p><a href="contact.html">Connect with the campaign <b>↗</b></a></section>
 </main>
 <footer class="footer"><div><strong>BENUE ARISE FOR HON</strong><p>LEADERSHIP · SERVICE · PUBLIC ENGAGEMENT</p><small>Official campaign information platform.</small></div><div class="footer-links"><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="campaign-songs.html">Campaign Songs</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy notice</a></div><small>© <span data-year></span> Benue Arise for Hon.</small></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const page = document.querySelector(".council-page");
+  if (!page) return;
+  const esc = value => String(value || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const initials = name => name.trim().split(/\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+  const makeProfileButton = (name, role, section) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "council-person-trigger";
+    button.textContent = name;
+    button.dataset.profileName = name;
+    button.dataset.profileRole = role || "Campaign Council Officer";
+    button.dataset.profileSection = section || "Campaign Council";
+    button.setAttribute("aria-haspopup", "dialog");
+    return button;
+  };
+
+  // Turn principal officers and SDP officeholders into interactive profile links.
+  document.querySelectorAll(".council-roster-card").forEach(card => {
+    const heading = card.querySelector("h3");
+    if (!heading || heading.dataset.interactive) return;
+    const role = card.querySelector(".council-role-tag")?.textContent.trim() || "Campaign Council Officer";
+    const section = card.closest(".council-leadership") ? "Principal Leadership" : "SDP State Leadership";
+    const trigger = makeProfileButton(heading.textContent.trim(), role, section);
+    heading.replaceChildren(trigger);
+    heading.dataset.interactive = "true";
+  });
+
+  // Advisers and party leaders remain in their numbered register, but names open profiles.
+  document.querySelectorAll(".council-name-grid > span").forEach(item => {
+    const serial = item.querySelector("b")?.textContent.trim() || "";
+    const name = item.textContent.replace(serial, "").trim();
+    if (!name || item.querySelector("button")) return;
+    item.replaceChildren();
+    if (serial) {
+      const number = document.createElement("b");
+      number.textContent = serial;
+      item.append(number);
+    }
+    item.append(makeProfileButton(name, "Party Adviser / Leader", "SDP Advisers & Leaders"));
+  });
+
+  // Parse the source roster's role-labelled officer lines into individual profile buttons.
+  function splitNames(value) {
+    return value.replace(/\s+and\s+/gi, "|").split("|").flatMap(group => {
+      group = group.trim();
+      if (!group) return [];
+      if (/^Zaki,\s*Christian Aondongu$/i.test(group)) return [group];
+      return group.split(/,\s+(?!(?:Esq\.?|JP|PhD|SAN|Rtd\.?)\b)/i).map(x => x.trim()).filter(Boolean);
+    });
+  }
+  document.querySelectorAll(".council-directorate-entry").forEach(entry => {
+    if (entry.dataset.interactive) return;
+    const content = entry.querySelector(":scope > div:last-child");
+    const title = content?.querySelector("h3")?.textContent.trim() || "Campaign Directorate";
+    const sourceLine = content?.querySelector("p");
+    if (sourceLine) {
+      const source = sourceLine.textContent.trim();
+      const groups = source.split(/\s*;\s*/).map(chunk => {
+        const match = chunk.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+        return match ? {role:match[1].trim(), names:splitNames(match[2])} : null;
+      }).filter(group => group && group.names.length);
+      const officers = document.createElement("div");
+      officers.className = "council-officer-groups";
+      groups.forEach(group => {
+        const block = document.createElement("div");
+        block.className = "council-officer-group";
+        const label = document.createElement("span");
+        label.className = "council-officer-label";
+        label.textContent = group.role;
+        const names = document.createElement("div");
+        names.className = "council-officer-names";
+        group.names.forEach(name => names.append(makeProfileButton(name, group.role, title)));
+        block.append(label, names);
+        officers.append(block);
+      });
+      if (groups.length) sourceLine.replaceWith(officers);
+    }
+    const members = content?.querySelector("small");
+    if (members) {
+      const raw = members.textContent.replace(/^MEMBERS\s*\/\s*ADDITIONAL DETAILS\s*/i, "").trim();
+      const list = document.createElement("div");
+      list.className = "council-members-register";
+      const label = document.createElement("span");
+      label.className = "council-members-label";
+      label.textContent = "MEMBERS";
+      list.append(label);
+      if (/contained in official files|referenced as contained|thousands of members|official list names additional/i.test(raw)) {
+        const note = document.createElement("p");
+        note.className = "council-members-note";
+        note.textContent = raw || "Additional members are listed in the official source register.";
+        list.append(note);
+      } else {
+        const names = raw.split(/\s*[·•]\s*/).map(x => x.trim()).filter(Boolean);
+        const ordered = document.createElement("ol");
+        ordered.className = "council-inline-member-list";
+        names.forEach(name => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          ordered.append(li);
+        });
+        list.append(ordered);
+      }
+      members.replaceWith(list);
+    }
+    entry.dataset.interactive = "true";
+  });
+
+  // Add a quick filter for directorate titles and officers.
+  const directorateList = document.querySelector(".council-directorate-list");
+  if (directorateList && !document.getElementById("council-directory-search")) {
+    const wrap = document.createElement("label");
+    wrap.className = "council-directory-search-wrap";
+    wrap.innerHTML = '<span>Find a directorate or officer</span><input id="council-directory-search" type="search" placeholder="Search names, roles or departments" autocomplete="off">';
+    directorateList.parentNode.insertBefore(wrap, directorateList);
+    wrap.querySelector("input").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      directorateList.querySelectorAll(".council-directorate-entry").forEach(card => {
+        card.hidden = !!query && !card.textContent.toLowerCase().includes(query);
+      });
+    });
+  }
+
+  // Accessible profile dialog. Portraits remain clearly marked as awaiting official uploads.
+  const modal = document.createElement("div");
+  modal.className = "council-profile-modal";
+  modal.id = "council-profile-modal";
+  modal.hidden = true;
+  modal.innerHTML = '<div class="council-profile-backdrop" data-profile-close></div><section class="council-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="council-profile-name"><button class="council-profile-close" type="button" aria-label="Close profile" data-profile-close>×</button><div class="council-profile-portrait"><div class="council-profile-monogram" aria-hidden="true"></div><span>OFFICIAL PORTRAIT</span><small>Photograph to be added</small></div><div class="council-profile-copy"><p class="council-profile-kicker">BENUE ARISE FOR HON · 2027</p><h2 id="council-profile-name"></h2><p class="council-profile-role"></p><p class="council-profile-section"></p><p class="council-profile-note">The official photograph and approved biography will appear here when supplied by the Campaign Council.</p></div></section>';
+  document.body.append(modal);
+  const close = () => { modal.hidden = true; document.body.classList.remove("council-modal-open"); };
+  modal.addEventListener("click", event => { if (event.target.hasAttribute("data-profile-close")) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".council-person-trigger");
+    if (!button) return;
+    modal.querySelector("#council-profile-name").textContent = button.dataset.profileName;
+    modal.querySelector(".council-profile-role").textContent = button.dataset.profileRole;
+    modal.querySelector(".council-profile-section").textContent = button.dataset.profileSection;
+    modal.querySelector(".council-profile-monogram").textContent = initials(button.dataset.profileName);
+    modal.hidden = false;
+    document.body.classList.add("council-modal-open");
+    modal.querySelector(".council-profile-close").focus();
+  });
+});
+</script>
 </body></html>
