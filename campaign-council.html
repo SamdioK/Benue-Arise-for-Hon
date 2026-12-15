@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
         label.textContent = group.role;
         const names = document.createElement("div");
         names.className = "council-officer-names";
-        group.names.forEach(name => names.append(makeProfileButton(name, group.role, title)));
+        group.names.forEach(name => { const displayRole = title === "Legal Services" && group.role.toLowerCase() === "director" ? "Director of Legal Services" : group.role; names.append(makeProfileButton(name, displayRole, title)); });
         block.append(label, names);
         officers.append(block);
       });
