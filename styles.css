@@ -1974,3 +1974,60 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
     margin-top:22px;
   }
 }
+
+
+/* Match crowdfunding welcome prose to the Biography publication text treatment */
+.crowdfunding-page .crowdfunding-welcome-copy{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(20px,2.05vw,26px);
+  font-weight:500;
+  line-height:1.75;
+  letter-spacing:.008em;
+  word-spacing:.045em;
+  color:#303a33;
+  text-align:justify;
+  text-justify:inter-word;
+}
+.crowdfunding-page .crowdfunding-welcome-copy p{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:inherit;
+  font-weight:500;
+  line-height:1.75;
+  letter-spacing:.008em;
+  word-spacing:.045em;
+  margin:0 0 1.15em;
+}
+.crowdfunding-page .crowdfunding-welcome-copy>p:not(.crowdfunding-welcome-title):not(.crowdfunding-welcome-subtitle):first-of-type::first-letter{
+  float:left;
+  color:#176044;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:4.2em;
+  font-weight:800;
+  line-height:.78;
+  padding:.08em .16em 0 0;
+  border-bottom:3px solid #c69a3e;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title,
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+  font-family:"Cormorant Garamond",Georgia,serif;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+  font-family:Georgia,"Times New Roman",serif;
+}
+.crowdfunding-page .crowdfunding-welcome-full p{
+  text-align:justify;
+}
+@media(max-width:640px){
+  .crowdfunding-page .crowdfunding-welcome-copy{
+    width:calc(100% - 36px);
+    font-size:20px;
+    line-height:1.75;
+  }
+  .crowdfunding-page .crowdfunding-welcome-copy p{
+    font-size:inherit;
+    line-height:1.75;
+  }
+  .crowdfunding-page .crowdfunding-welcome-copy>p:not(.crowdfunding-welcome-title):not(.crowdfunding-welcome-subtitle):first-of-type::first-letter{
+    font-size:3.8em;
+  }
+}
