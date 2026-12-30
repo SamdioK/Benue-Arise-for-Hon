@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-labelledby="title desc">
+<title id="title">Crowdfunding — Fund the People’s Campaign</title>
+<desc id="desc">Join thousands of Benue citizens at home and in the diaspora to power a people-centred movement for a new Benue, a State that works for everyone.</desc>
+<defs>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064b22"/><stop offset="1" stop-color="#0b6a2a"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8d176e"/><stop offset="1" stop-color="#3b064b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f6bd22"/><stop offset="1" stop-color="#d98c00"/></linearGradient>
+ <clipPath id="portraitClip"><path d="M0 405 Q70 345 150 390 L150 680 H0Z"/></clipPath>
+</defs>
+<rect width="1600" height="680" fill="#fff"/>
+<g transform="translate(44 26)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M18 238 Q-3 196 7 145 Q13 112 38 98 Q62 88 84 113 L120 151 L155 112 Q177 88 201 98 Q226 111 232 145 Q243 196 221 238 L183 268 Q161 282 143 265 L120 237 L96 265 Q78 282 56 268Z" fill="#0a7b37" stroke="#0a7b37" stroke-width="8"/>
+ <path d="M55 110 Q52 66 85 47 Q118 28 150 48 Q182 68 178 110 L178 180 Q178 202 157 202 H76 Q55 202 55 180Z" fill="#8b168b" stroke="#8b168b" stroke-width="8"/>
+ <circle cx="40" cy="61" r="27" fill="#8b168b" stroke="#8b168b" stroke-width="7"/>
+ <circle cx="194" cy="61" r="27" fill="#8b168b" stroke="#8b168b" stroke-width="7"/>
+ <path d="M13 176 Q-2 155 -17 169 Q-28 182 -10 207 L32 254 Q48 272 68 263 M225 176 Q240 155 255 169 Q266 182 248 207 L206 254 Q190 272 170 263" stroke="#0a7b37" stroke-width="15"/>
+</g>
+<text x="300" y="205" fill="url(#green)" font-family="Arial,Helvetica,sans-serif" font-size="145" font-style="italic" font-weight="800" letter-spacing="-5">Crowdfunding</text>
+<path d="M440 267 Q820 177 1220 242 Q1350 260 1450 200 Q1370 290 1230 293 Q820 270 440 267Z" fill="url(#gold)"/>
+<path d="M260 320 L1460 320 Q1484 320 1470 342 L1420 437 Q1412 454 1390 454 H210 Q187 454 199 432 L244 342 Q250 320 260 320Z" fill="url(#purple)"/>
+<path d="M1490 337 L1530 337 L1450 452 L1410 452Z" fill="url(#gold)"/>
+<text x="820" y="408" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="63" font-style="italic" font-weight="800">Fund the People’s Campaign</text>
+<g fill="#151515" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="600" text-anchor="middle">
+ <text x="840" y="535">Join thousands of Benue citizens at home and in the</text>
+ <text x="840" y="592">diaspora to power a people-centred movement for</text>
+ <text x="840" y="649">a new Benue — a State that works for everyone.</text>
+</g>
+<image href="candidate-portrait.jpg" x="0" y="385" width="145" height="295" preserveAspectRatio="xMidYMid slice" clip-path="url(#portraitClip)"/>
+</svg>
