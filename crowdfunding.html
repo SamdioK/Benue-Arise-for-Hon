@@ -9,7 +9,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=crowdfunding-full-justify-20261230-9">
+<link rel="stylesheet" href="styles.css?v=welcome-heading-final-20261230-10">
+<style id="crowdfunding-welcome-heading-final">
+/* Inline final override so the heading treatment cannot be hidden by stale stylesheet rules */
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title,
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+ box-sizing:border-box!important;
+ display:block!important;
+ width:100%!important;
+ background:linear-gradient(110deg,#f8edcf 0%,#fff8e9 100%)!important;
+ border-left:5px solid #dba83e!important;
+ color:#17432f!important;
+ text-shadow:none!important;
+ opacity:1!important;
+ filter:none!important;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title{
+ padding:20px 24px 8px!important;
+ margin:0!important;
+ border-radius:0 10px 0 0!important;
+ font-family:"Cormorant Garamond",Georgia,serif!important;
+ font-size:clamp(27px,3.2vw,40px)!important;
+ font-weight:800!important;
+ line-height:1.16!important;
+ letter-spacing:normal!important;
+ word-spacing:normal!important;
+ text-align:left!important;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+ padding:4px 24px 18px!important;
+ margin:0 0 24px!important;
+ border-radius:0 0 10px 0!important;
+ font-family:Manrope,Arial,sans-serif!important;
+ font-size:12px!important;
+ font-weight:800!important;
+ line-height:1.6!important;
+ letter-spacing:.04em!important;
+ word-spacing:normal!important;
+ text-align:left!important;
+}
+@media(max-width:640px){
+ .crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title{padding:17px 16px 7px!important;font-size:clamp(25px,6.4vw,32px)!important}
+ .crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{padding:4px 16px 15px!important;font-size:11px!important}
+}
+</style>
 <script src="config.js"></script>
 <script type="module" src="portal-media-v2.js?release=20261129-1"></script>
 <title>Crowdfunding | Benue Arise for Hon</title>
