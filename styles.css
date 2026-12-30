@@ -1657,11 +1657,11 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
 .crowdfunding-live-welcome-label small{font-size:.58rem;letter-spacing:.15em;color:#f2d68b}
 .crowdfunding-live-pulse{width:8px;height:8px;border-radius:50%;background:#e9c46a;box-shadow:0 0 0 4px rgba(233,196,106,.15);animation:crowdfundingPulse 1.8s ease-in-out infinite}
 .crowdfunding-live-track{min-width:0;flex:1;display:flex;align-items:center;overflow:hidden;padding:0 18px}
-.crowdfunding-live-message{display:inline-block;white-space:nowrap;max-width:none;font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,3vw,34px);font-weight:900;font-style:italic;letter-spacing:.025em;line-height:1.12;color:#fff8e9;text-shadow:0 2px 0 #002a1b,0 5px 18px #001c1290;animation:crowdfundingTicker 42s linear infinite}
-.crowdfunding-live-message.is-updating{animation:crowdfundingTicker 42s linear infinite}
+.crowdfunding-live-message{display:inline-block;white-space:nowrap;max-width:none;font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,3vw,34px);font-weight:900;font-style:italic;letter-spacing:.025em;line-height:1.12;color:#fff8e9;text-shadow:0 2px 0 #002a1b,0 5px 18px #001c1290;animation:crowdfundingTicker 18s linear infinite}
+.crowdfunding-live-message.is-updating{animation:crowdfundingTicker 18s linear infinite}
 @keyframes crowdfundingTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 @keyframes crowdfundingPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.78)}}
-@media(max-width:640px){.crowdfunding-live-welcome{min-height:64px}.crowdfunding-live-welcome-label{padding:8px 11px}.crowdfunding-live-welcome-label strong{font-size:.61rem}.crowdfunding-live-welcome-label small{font-size:.5rem}.crowdfunding-live-track{padding:0 12px}.crowdfunding-live-message{font-size:clamp(20px,6vw,29px);letter-spacing:.01em;animation-duration:32s}}
+@media(max-width:640px){.crowdfunding-live-welcome{min-height:64px}.crowdfunding-live-welcome-label{padding:8px 11px}.crowdfunding-live-welcome-label strong{font-size:.61rem}.crowdfunding-live-welcome-label small{font-size:.5rem}.crowdfunding-live-track{padding:0 12px}.crowdfunding-live-message{font-size:clamp(20px,6vw,29px);letter-spacing:.01em;animation-duration:15s}}
 @media(prefers-reduced-motion:reduce){.crowdfunding-live-message,.crowdfunding-live-message.is-updating,.crowdfunding-live-pulse{animation:none}.crowdfunding-live-message{white-space:normal;line-height:1.45}}
 
 /* Crowdfunding campaign artwork replacing the old contribution portal heading */
