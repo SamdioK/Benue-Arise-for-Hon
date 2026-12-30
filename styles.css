@@ -1668,3 +1668,5 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
 .crowdfunding-page .crowdfunding-hero-art{width:100%;max-width:1180px;margin:0 auto clamp(28px,4vw,46px);overflow:hidden;border-radius:5px;background:#fff}
 .crowdfunding-page .crowdfunding-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1600/680;object-fit:contain}
 @media(max-width:640px){.crowdfunding-page .crowdfunding-hero-art{margin-bottom:24px;border-radius:3px}.crowdfunding-page .crowdfunding-hero-art img{aspect-ratio:1600/720;object-fit:cover;object-position:center}}
+/* Crowdfunding hero: preserve the complete emblem-and-heading composition on every screen. */
+.crowdfunding-page .crowdfunding-hero-art img{aspect-ratio:1600/680;object-fit:contain;object-position:center}
