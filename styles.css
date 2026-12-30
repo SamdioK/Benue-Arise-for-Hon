@@ -2137,3 +2137,59 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
     line-height:1.7 !important;
   }
 }
+
+
+/* Definitive crowdfunding welcome fix: show all introductory paragraphs and justify all prose */
+.crowdfunding-page .crowdfunding-welcome-excerpt{
+  display:block !important;
+  position:static !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  -webkit-mask:none !important;
+  mask:none !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-excerpt::before,
+.crowdfunding-page .crowdfunding-welcome-excerpt::after{
+  content:none !important;
+  display:none !important;
+  opacity:0 !important;
+  background:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-copy,
+.crowdfunding-page .crowdfunding-welcome-copy p,
+.crowdfunding-page .crowdfunding-welcome-excerpt p,
+.crowdfunding-page .crowdfunding-welcome-full,
+.crowdfunding-page .crowdfunding-welcome-full p{
+  text-align:justify !important;
+  text-align-last:auto !important;
+  text-justify:inter-word !important;
+  word-spacing:normal !important;
+  letter-spacing:normal !important;
+  opacity:1 !important;
+  filter:none !important;
+  color:#263b30 !important;
+  line-height:1.7 !important;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title,
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle,
+.crowdfunding-page .crowdfunding-welcome-signature{
+  text-align:left !important;
+}
+@media(max-width:640px){
+  .crowdfunding-page .crowdfunding-welcome-copy,
+  .crowdfunding-page .crowdfunding-welcome-copy p,
+  .crowdfunding-page .crowdfunding-welcome-excerpt p,
+  .crowdfunding-page .crowdfunding-welcome-full p{
+    text-align:justify !important;
+    text-align-last:auto !important;
+    text-justify:inter-word !important;
+    word-spacing:normal !important;
+    letter-spacing:normal !important;
+    line-height:1.7 !important;
+    opacity:1 !important;
+    filter:none !important;
+  }
+}
