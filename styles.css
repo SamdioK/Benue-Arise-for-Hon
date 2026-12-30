@@ -2094,3 +2094,46 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
     font-weight:900;
   }
 }
+
+
+/* Final override: full welcome copy, no fade or clipped text after expansion */
+.crowdfunding-page .crowdfunding-welcome-copy,
+.crowdfunding-page .crowdfunding-welcome-copy p,
+.crowdfunding-page .crowdfunding-welcome-full p{
+  text-align:justify !important;
+  text-justify:inter-word !important;
+  word-spacing:normal !important;
+  letter-spacing:normal !important;
+  overflow-wrap:break-word;
+  hyphens:auto;
+}
+.crowdfunding-page .crowdfunding-welcome-excerpt{
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-excerpt:after{
+  content:none !important;
+  display:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-details[open] .crowdfunding-welcome-excerpt{
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-details[open] .crowdfunding-welcome-excerpt:after{
+  content:none !important;
+  display:none !important;
+}
+@media(max-width:640px){
+  .crowdfunding-page .crowdfunding-welcome-copy,
+  .crowdfunding-page .crowdfunding-welcome-copy p,
+  .crowdfunding-page .crowdfunding-welcome-full p{
+    text-align:justify !important;
+    text-justify:inter-word !important;
+    word-spacing:normal !important;
+    letter-spacing:normal !important;
+    line-height:1.7 !important;
+  }
+}
