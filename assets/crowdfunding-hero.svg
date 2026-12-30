@@ -8,12 +8,31 @@
  <clipPath id="portraitClip"><path d="M0 405 Q70 345 150 390 L150 680 H0Z"/></clipPath>
 </defs>
 <rect width="1600" height="680" fill="#fff"/>
-<g transform="translate(44 26)" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M18 238 Q-3 196 7 145 Q13 112 38 98 Q62 88 84 113 L120 151 L155 112 Q177 88 201 98 Q226 111 232 145 Q243 196 221 238 L183 268 Q161 282 143 265 L120 237 L96 265 Q78 282 56 268Z" fill="#0a7b37" stroke="#0a7b37" stroke-width="8"/>
- <path d="M55 110 Q52 66 85 47 Q118 28 150 48 Q182 68 178 110 L178 180 Q178 202 157 202 H76 Q55 202 55 180Z" fill="#8b168b" stroke="#8b168b" stroke-width="8"/>
- <circle cx="40" cy="61" r="27" fill="#8b168b" stroke="#8b168b" stroke-width="7"/>
- <circle cx="194" cy="61" r="27" fill="#8b168b" stroke="#8b168b" stroke-width="7"/>
- <path d="M13 176 Q-2 155 -17 169 Q-28 182 -10 207 L32 254 Q48 272 68 263 M225 176 Q240 155 255 169 Q266 182 248 207 L206 254 Q190 272 170 263" stroke="#0a7b37" stroke-width="15"/>
+<g transform="translate(18 8)">
+ <defs>
+  <linearGradient id="sealOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6b00"/><stop offset="1" stop-color="#ed3d00"/></linearGradient>
+  <linearGradient id="sealGreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#079b43"/><stop offset="1" stop-color="#00652d"/></linearGradient>
+  <path id="sealTopArc" d="M 22 126 A 106 106 0 0 1 234 126"/>
+ </defs>
+ <circle cx="128" cy="128" r="123" fill="#fff" stroke="#f05a00" stroke-width="7"/>
+ <path d="M8 128 A120 120 0 0 1 248 128 L226 128 A98 98 0 0 0 30 128Z" fill="url(#sealOrange)"/>
+ <path d="M8 128 A120 120 0 0 0 248 128 L226 128 A98 98 0 0 1 30 128Z" fill="url(#sealGreen)"/>
+ <circle cx="128" cy="128" r="96" fill="#fff" stroke="#10213b" stroke-width="5"/>
+ <circle cx="128" cy="128" r="87" fill="none" stroke="#111827" stroke-width="4" stroke-dasharray="9 4"/>
+ <text font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800" fill="#fff" letter-spacing="1.2"><textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">PROF. S. T. HON, SAN</textPath></text>
+ <text x="128" y="224" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing=".5">GUBER CAMPAIGN • CROWDFUNDING</text>
+ <path d="M64 102 Q128 78 192 102 L183 177 Q128 213 73 177Z" fill="#fff" stroke="#07813b" stroke-width="7"/>
+ <path d="M74 105 Q128 87 182 105 L175 170 Q128 199 81 170Z" fill="none" stroke="#f05a00" stroke-width="3"/>
+ <path d="M128 118 L128 171 M91 130 Q128 115 165 130 M91 130 L78 157 M91 130 L104 157 M165 130 L152 157 M165 130 L178 157" fill="none" stroke="#10213b" stroke-width="4" stroke-linecap="round"/>
+ <path d="M72 157 Q91 172 108 157Z M148 157 Q165 172 184 157Z" fill="#f05a00" stroke="#10213b" stroke-width="2"/>
+ <path d="M128 168 Q115 155 108 146 Q104 136 113 138 Q124 142 128 153 Q133 139 146 137 Q154 137 147 148 Q139 159 128 168Z" fill="#079b43"/>
+ <path d="M128 168 Q115 178 103 178 M128 168 Q142 178 154 178" fill="none" stroke="#079b43" stroke-width="4" stroke-linecap="round"/>
+ <path d="M90 88 Q103 70 121 77 Q132 58 151 72 L165 84 L151 83 L144 91 L123 90 L111 98 L96 97Z" fill="#fff" stroke="#10213b" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M117 91 L112 105 M145 88 L151 103 M100 94 L93 102" stroke="#10213b" stroke-width="3" stroke-linecap="round"/>
+ <rect x="18" y="247" width="220" height="65" rx="13" fill="#075b32" stroke="#f05a00" stroke-width="4"/>
+ <rect x="23" y="252" width="210" height="55" rx="10" fill="none" stroke="#f5c52a" stroke-width="2"/>
+ <text x="128" y="273" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800">RESCUE, REBUILD &amp; RESTORE BENUE:</text>
+ <text x="128" y="292" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800">INSECURITY &amp; POVERTY IS GONE</text>
 </g>
 <text x="300" y="205" fill="url(#green)" font-family="Arial,Helvetica,sans-serif" font-size="145" font-style="italic" font-weight="800" letter-spacing="-5">Crowdfunding</text>
 <path d="M440 267 Q820 177 1220 242 Q1350 260 1450 200 Q1370 290 1230 293 Q820 270 440 267Z" fill="url(#gold)"/>
