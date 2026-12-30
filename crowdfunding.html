@@ -18,6 +18,11 @@
 
 <div class="topline home-topline"><div class="home-slogan" role="banner" aria-label="Multilingual campaign mantra — Prof. S. T. Hon 2027"><div class="home-slogan-message" aria-live="polite" aria-atomic="true"><span class="home-slogan-language">TIV</span><span class="home-slogan-main" id="home-slogan-text">Chan u ya Chan</span></div><span class="home-slogan-attribution"><i aria-hidden="true"></i> PROF. S. T. HON <b>·</b> 2027 <i aria-hidden="true"></i></span></div></div>
 <header class="site-header home-header"><a class="brand home-brand" href="index.html"><img src="https://atstsekevoozausbiqbi.supabase.co/storage/v1/object/public/site-assets/campaign/sdp-logo.jpg" onerror="this.onerror=null;this.src='assets/sdp-logo.jpg'" alt="Social Democratic Party SDP official supplied logo"><span><strong>BENUE ARISE <em>FOR HON</em></strong><small>LEADERSHIP · SERVICE · PUBLIC ENGAGEMENT</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav home-nav" aria-label="Main navigation"><a class="active" href="index.html">Home</a><a href="profile.html">Profile ▾</a><a href="philosophy.html">Philosophy &amp; Quotes</a><a href="sdp/">Benue SDP Politics</a><a href="manifesto.html">Our Vision ▾</a><a href="news.html">Newsroom ▾</a><a href="campaign-songs.html">Campaign Songs ♫</a><a href="bookshop.html">S. T. Hon &amp; Co. — Lawshield Books</a><details class="nav-dropdown"><summary>Media ▾</summary><div class="nav-submenu"><a href="gallery.html">Photo &amp; Video Gallery</a><a href="on-air.html">Benue Arise On-Air</a><a href="live.html">Benue Arise Live</a></div></details><a href="contact.html">Get Involved ▾</a><a class="nav-donate" href="contact.html">Support / Contact ♥</a></nav></header>
+<section class="crowdfunding-live-welcome" aria-label="Live campaign contribution activity">
+  <div class="crowdfunding-live-welcome-label"><span class="crowdfunding-live-pulse" aria-hidden="true"></span><strong>WELCOME TO BENUE ARISE</strong><small>LIVE SUPPORT UPDATES</small></div>
+  <div class="crowdfunding-live-track" aria-live="polite" aria-atomic="true"><div id="crowdfunding-live-message" class="crowdfunding-live-message">Every willing contribution helps power a movement for a greater Benue.</div></div>
+</section>
+
 <main>
 
 <section class="section crowdfunding-giving" id="contribute">
@@ -185,6 +190,27 @@
    statusChip.append(element("i"));
    statusChip.append(document.createTextNode(data.collections_open?"CONTRIBUTIONS OPEN":"NOT YET OPEN"));
   }
+  renderRecentActivity(data.recent_activity||[]);
+ }
+ function renderRecentActivity(rows){
+  const track=document.getElementById("crowdfunding-live-message");
+  if(!track)return;
+  const verified=(Array.isArray(rows)?rows:[]).filter(item=>item&&Number(item.amount_minor)>0);
+  if(!verified.length){
+   track.textContent="Every willing contribution helps power a movement for a greater Benue. Verified payment updates will appear here.";
+   return;
+  }
+  const items=verified.slice(0,12).map(item=>{
+   const amount=money(item.amount_minor,item.currency||"NGN");
+   const supporter=item.display_name||"A Supporter";
+   const provider=String(item.provider_name||"").toLowerCase().includes("paystack")?"Paystack payment confirmed":"Contribution verified";
+   const settlement=item.bank_settlement_status==="settled"?"Bank settlement completed":"Bank settlement pending";
+   return supporter+" contributed "+amount+" · "+provider+" · "+settlement;
+  });
+  track.textContent=items.join("     ✦     ");
+  track.classList.remove("is-updating");
+  void track.offsetWidth;
+  track.classList.add("is-updating");
  }
  async function load(){
   try{
@@ -199,7 +225,10 @@
    console.warn("Crowdfunding public summary could not load.");
   }
  }
- if(root)load();
+ if(root){
+  load();
+  window.setInterval(load,20000);
+ }
 })();
 </script>
 </body>
