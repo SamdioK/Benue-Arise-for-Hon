@@ -2193,3 +2193,52 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
     filter:none !important;
   }
 }
+
+
+/* Nehemiah Mission heading: match the cream-and-gold candidate signature panel */
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title{
+  box-sizing:border-box;
+  width:100%;
+  margin:0 0 0 !important;
+  padding:20px 24px 8px !important;
+  border-left:5px solid #dba83e;
+  border-radius:0 10px 0 0;
+  background:linear-gradient(110deg,#f8edcf,#fff8e9);
+  color:#17432f !important;
+  font-family:"Cormorant Garamond",Georgia,serif !important;
+  font-size:clamp(27px,3.2vw,40px) !important;
+  font-weight:800 !important;
+  line-height:1.16 !important;
+  letter-spacing:normal !important;
+  word-spacing:normal !important;
+  text-align:left !important;
+  text-shadow:none !important;
+}
+.crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+  box-sizing:border-box;
+  width:100%;
+  margin:0 0 24px !important;
+  padding:4px 24px 18px !important;
+  border-left:5px solid #dba83e;
+  border-radius:0 0 10px 0;
+  background:linear-gradient(110deg,#f8edcf,#fff8e9);
+  color:#9b6c25 !important;
+  font-family:Manrope,Arial,sans-serif !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  line-height:1.6 !important;
+  letter-spacing:.04em !important;
+  word-spacing:normal !important;
+  text-align:left !important;
+  text-shadow:none !important;
+}
+@media(max-width:640px){
+  .crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-title{
+    padding:17px 16px 7px !important;
+    font-size:clamp(25px,6.4vw,32px) !important;
+  }
+  .crowdfunding-page .crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{
+    padding:4px 16px 15px !important;
+    font-size:11px !important;
+  }
+}
