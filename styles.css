@@ -1670,3 +1670,29 @@ body.campaign-subpage #record-list .record-card .gallery-caption,body.home-page 
 @media(max-width:640px){.crowdfunding-page .crowdfunding-hero-art{margin-bottom:24px;border-radius:3px}.crowdfunding-page .crowdfunding-hero-art img{aspect-ratio:1600/720;object-fit:cover;object-position:center}}
 /* Crowdfunding hero: preserve the complete emblem-and-heading composition on every screen. */
 .crowdfunding-page .crowdfunding-hero-art img{aspect-ratio:1600/680;object-fit:contain;object-position:center}
+
+ 
+/* Crowdfunding welcome message — styled to match the Biography editorial publication cards */
+.crowdfunding-welcome-note{width:min(1120px,calc(100% - 40px));margin:0 auto clamp(34px,5vw,58px);padding:clamp(22px,4vw,46px);background:#f7f5ee;border:1px solid #e4d7b9;border-radius:16px;box-shadow:0 12px 34px #153c2a12}
+.crowdfunding-welcome-kicker{color:#a77935;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.17em;text-align:center;margin-bottom:10px}
+.crowdfunding-welcome-note h2{max-width:920px;margin:0 auto 25px;text-align:center;color:#123f2d;font:900 clamp(22px,3.2vw,36px)/1.12 Manrope,Arial,sans-serif;letter-spacing:-.035em}
+.crowdfunding-welcome-portrait{margin:0 auto 25px;max-width:850px;text-align:center}
+.crowdfunding-welcome-portrait img{display:block;width:100%;height:auto;aspect-ratio:1536/1285;object-fit:contain;border-radius:10px;background:#ece7da}
+.crowdfunding-welcome-portrait figcaption{margin:9px auto 0;color:#68766b;font:600 11px/1.6 Manrope,Arial,sans-serif}
+.crowdfunding-welcome-copy{max-width:900px;margin:0 auto;color:#303a33;font:400 15px/1.85 Manrope,Arial,sans-serif}
+.crowdfunding-welcome-copy p{margin:0 0 14px}
+.crowdfunding-welcome-copy .crowdfunding-welcome-title{margin:0 0 5px;color:#164b37;font:800 clamp(21px,2.5vw,29px)/1.2 "Cormorant Garamond",Georgia,serif}
+.crowdfunding-welcome-copy .crowdfunding-welcome-subtitle{margin:0 0 17px;color:#a77935;font:800 11px/1.6 Manrope,Arial,sans-serif;letter-spacing:.09em}
+.crowdfunding-welcome-excerpt{position:relative;max-height:190px;overflow:hidden}
+.crowdfunding-welcome-excerpt:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(transparent,#f7f5ee);pointer-events:none}
+.crowdfunding-welcome-details{margin-top:8px;border-top:1px solid #dfd2b6}
+.crowdfunding-welcome-details>summary{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:18px auto 0;padding:11px 22px;border:1px solid #d4b36c;border-radius:999px;background:#fffaf0;color:#174b37;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;list-style:none;box-shadow:0 6px 16px #153c2a0c}
+.crowdfunding-welcome-details>summary::-webkit-details-marker{display:none}
+.crowdfunding-read-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#176b3d;color:#fff;font-size:17px;line-height:1}
+.crowdfunding-welcome-details[open] .crowdfunding-read-icon{transform:rotate(45deg)}
+.crowdfunding-welcome-full{padding-top:20px}
+.crowdfunding-welcome-signature{display:grid;gap:5px;margin-top:22px!important;padding:18px 20px;border-left:5px solid #dba83e;border-radius:0 10px 10px 0;background:linear-gradient(110deg,#f8edcf,#fff8e9);color:#17432f}
+.crowdfunding-welcome-signature strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px}
+.crowdfunding-welcome-signature span{font-size:12px;font-weight:700}
+.crowdfunding-welcome-signature em{color:#9b6c25;font-weight:800;font-style:normal}
+@media(max-width:640px){.crowdfunding-welcome-note{width:calc(100% - 24px);padding:21px 16px;border-radius:12px}.crowdfunding-welcome-note h2{font-size:22px;margin-bottom:18px}.crowdfunding-welcome-portrait{margin-bottom:19px}.crowdfunding-welcome-copy{font-size:14px;line-height:1.8}.crowdfunding-welcome-excerpt{max-height:205px}.crowdfunding-welcome-details>summary{margin-top:14px}}
